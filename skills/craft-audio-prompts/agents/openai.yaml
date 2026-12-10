@@ -1,0 +1,13 @@
+interface:
+  display_name: 编写语音与音效提示词
+  short_description: 先确认平台与素材，再从剧本分镜生成对白、人物声音和环境音效提示词
+  default_prompt: 使用 $craft-audio-prompts，根据我的剧本、分镜或场景描述生成适配目标平台的对白、人物声音和环境音效提示词；先询问缺少的平台、模型与素材信息。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

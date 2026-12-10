@@ -1,0 +1,13 @@
+interface:
+  display_name: Design DNA
+  short_description: 从参考中提取设计令牌、风格与效果，以可追溯证据指导设计落地
+  default_prompt: 用 $design-dna 分析这份参考的设计令牌、风格和视觉效果，区分已知与推断，并按我的目标应用。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

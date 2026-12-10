@@ -1,0 +1,13 @@
+interface:
+  display_name: 图片提示词搭档
+  short_description: 按平台写图片与动图提示词，明确参考图分工、文字排版和修改边界
+  default_prompt: 请用 $craft-image-prompts 按我使用的平台协助图片任务；仅检查时直接核对，创作时先确认尚不明确的用途和动静，其余视觉方案请帮我决定。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

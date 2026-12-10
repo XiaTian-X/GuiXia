@@ -1,0 +1,13 @@
+interface:
+  display_name: 文案撰写搭档
+  short_description: 面向新手按用途和平台写稿，依据官方原文审查文案并说明改法与待补材料
+  default_prompt: 请用 $craft-platform-copy 帮我把一句想法写成可发布的文案，拿不准的地方用简单问题带我选。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

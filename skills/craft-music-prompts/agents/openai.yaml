@@ -1,0 +1,13 @@
+interface:
+  display_name: 音乐与音效提示词
+  short_description: 把日常想法转成适合目标模型的音乐、游戏配乐与音乐性提示音的提示词，支持小白引导和迭代改稿
+  default_prompt: 使用 $craft-music-prompts，按我的使用场景和音乐经验，帮我写一份能直接使用的音乐或音乐性提示音的提示词。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

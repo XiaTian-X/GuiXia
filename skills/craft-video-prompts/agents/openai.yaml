@@ -1,0 +1,13 @@
+interface:
+  display_name: 视频生成提示词
+  short_description: 用日常语言构思视频，按平台、模型和入口编写、迁移与修改提示词
+  default_prompt: 请用 $craft-video-prompts 根据我的视频想法和使用平台，写出可复制的提示词、必要设置与修改建议。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
