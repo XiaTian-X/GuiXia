@@ -10,6 +10,7 @@
 | 写一份能让读者马上上手的 README | [README 规范](project-readme.md) |
 | 修改或复用规夏里的 Skills | [Skill 维护](skill-maintenance.md) |
 | 检查不同 Agent 是否读到并执行规夏 | [试跑样例与判定表](validation/cross-agent-trial.md) |
+| 查找某个项目的采用记录 | [项目索引](project-index.md) |
 
 ## 怎样读规则
 
