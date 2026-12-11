@@ -1,25 +1,49 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/XiaTian-X/xia-logo/main/guixia/latest/guixia-primary-latest.svg" alt="规夏 GuīXià" width="360">
-</p>
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/XiaTian-X/xia-logo/main/guixia/latest/guixia-primary-latest.svg" alt="规夏 GuīXià" width="360">
 
 # 规夏 GuīXià
 
-规夏提供可复用的开发规范、文档模板和 Skills，帮助项目维护者和 Agent 按需要采用同一套开发与验收约定。
+供项目维护者和 Agent 按需采用的开发规范、文档模板与 Skills
 
-当前规范处于公开试用阶段。
+<sub>公开试用</sub>
+
+**目录** · [快速开始](#快速开始) · [规范索引](#规范索引) · [Skills](#skills) · [在其他项目中采用](#在其他项目中采用)
+
+</div>
 
 ## 快速开始
 
-先打开[开发规范索引](docs/README.md)，按本次任务选择规则。例如，更新项目介绍时可从[README 规范](docs/project-readme.md)核对上手入口和使用边界。
+从下方[规范索引](#规范索引)选一条与你的任务有关的规则。例如，审查项目 README 时，打开[README 规范](docs/project-readme.md)，逐项核对项目用途、第一条上手路径和使用边界。
 
-| 要做什么 | 从哪里开始 |
+## 规范索引
+
+| 要做什么 | 规范或模板 |
 | --- | --- |
-| 用 Agent 开发或跨工具协作 | [AGENTS.md](AGENTS.md) · [项目规范与跨 Agent 文档约定](docs/project-standard.md) |
-| 编写变更单 | [变更单模板](docs/templates/change-brief.md) |
-| 选用或维护 Skills | [Skills 源码](skills/) · [Skill 维护](docs/skill-maintenance.md) |
+| 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) |
+| 编写或审查 README | [README 规范](docs/project-readme.md) |
+| 评估改动、审查与验收 | [开发流程](docs/development-workflow.md) · [变更单模板](docs/templates/change-brief.md) |
+| 用不同 Agent 交接或审查文档 | [跨 Agent 文档约定](docs/project-standard.md) · [试跑与判定表](docs/validation/cross-agent-trial.md) |
+| 开发或维护 Skill | [Skill 维护](docs/skill-maintenance.md) |
 
-选用 Skill 时，先读对应目录的 `SKILL.md`，确认适用场景和依赖，再按实际使用入口处理安装或同步。
+[完整规范索引](docs/README.md) · [规夏仓库的 Agent 开发入口](AGENTS.md)
+
+## Skills
+
+| 任务 | Skill 入口 |
+| --- | --- |
+| 编写图片与动图生成提示词 | [图片提示词](skills/craft-image-prompts/SKILL.md) |
+| 编写视频生成提示词 | [视频提示词](skills/craft-video-prompts/SKILL.md) |
+| 编写音乐、配乐和音乐性提示音 | [音乐提示词](skills/craft-music-prompts/SKILL.md) |
+| 编写旁白、对白和音效提示词 | [语音与音效提示词](skills/craft-audio-prompts/SKILL.md) |
+| 起草、修改和审查平台文案 | [平台文案](skills/craft-platform-copy/SKILL.md) |
+| 管理自媒体账号、协作与排程 | [自媒体运营](skills/manage-media-operations/SKILL.md) |
+| 从参考素材提取和应用设计规则 | [Design DNA](skills/design-dna/SKILL.md) |
+
+打开所选 Skill 的 `SKILL.md` 查看适用情形和依赖。安装与同步在实际使用的宿主中另行处理。
 
 ## 在其他项目中采用
 
-按[采用办法](docs/README.md#其他项目怎么采用)先审查现状，再在目标项目记录采用范围、固定的 Git 提交和实际可读的路径。已有的采用入口见[项目索引](docs/project-index.md)。
+先选定需要的规范并审查项目现状。确认采用后，在目标项目的 `AGENTS.md` 记录范围、固定的 Git 提交和实际可读路径。
+
+[采用办法](docs/README.md#其他项目怎么采用) · [项目索引](docs/project-index.md)
