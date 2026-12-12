@@ -1,41 +1,73 @@
 [projects.guixia]
+role = "primary"
 display_name = "规夏 GuīXià"
 repository = "https://github.com/XiaTian-X/GuiXia"
 series = "xia"
 name_source = "confirmed"
 
 [projects.muxia]
+role = "primary"
 display_name = "幕夏 MùXià"
 repository = "https://github.com/XiaTian-X/MuXia"
 series = "xia"
 name_source = "confirmed"
 
 [projects.yangxia]
+role = "primary"
 display_name = "养夏 YǎngXià"
 repository = "https://github.com/XiaTian-X/YangXia"
 series = "xia"
 name_source = "confirmed"
 
 [projects.yinxia]
+role = "primary"
 display_name = "印夏 YìnXià"
 repository = "https://github.com/XiaTian-X/YinXia"
 series = "xia"
 name_source = "confirmed"
 
 [projects.tongxia]
+role = "primary"
 display_name = "同夏 TóngXià"
 repository = "https://github.com/XiaTian-X/TongXia"
 series = "xia"
 name_source = "confirmed"
 
 [projects.mengxia]
+role = "primary"
 display_name = "梦夏 MèngXià"
 repository = "https://github.com/XiaTian-X/MengXia"
 series = "xia"
 name_source = "confirmed"
 
 [projects.yunxia]
+role = "primary"
 display_name = "允夏 YǔnXià"
 repository = "https://github.com/XiaTian-X/YunXia"
 series = "xia"
 name_source = "confirmed"
+
+# 按配套仓自己的标题登记。养夏计划模板的公开地址待确认。
+[projects.yangxia-templates]
+role = "template"
+display_name = "养夏计划模板"
+name_source = "readme"
+related_project = "yangxia"
+relationship = "companion"
+
+[projects.xia-logo]
+role = "instance"
+display_name = "夏 Xià · Logo 设计仓库"
+repository = "https://github.com/XiaTian-X/xia-logo"
+name_source = "readme"
+related_project = "yinxia"
+relationship = "managed_by"
+
+[projects.yunxia-agreements]
+role = "content"
+display_name = "允夏系列协议 YǔnXià Agreements"
+repository = "https://github.com/XiaTian-X/YunXia-Agreements"
+name_source = "readme"
+related_project = "yunxia"
+relationship = "companion"
+logo_project = "yunxia"

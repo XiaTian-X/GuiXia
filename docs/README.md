@@ -10,7 +10,7 @@
 | 写一份能让读者马上上手的 README | [README 规范](project-readme.md) |
 | 修改或复用规夏里的 Skills | [Skill 维护](skill-maintenance.md) |
 | 检查不同 Agent 是否读到并执行规夏 | [试跑样例与判定表](validation/cross-agent-trial.md) |
-| 查展示名、仓库或项目采用入口 | [项目登记](../registry/README.md) · [采用入口](project-index.md) |
+| 查展示名、配套仓库和项目关系 | [项目登记](../registry/README.md) · [角色与关系](project-index.md#角色与关系) |
 | 检查仓库或准备规范发布 | [维护工具](../tools/README.md) |
 | 查看按需读取的实测情况 | [幕夏隔离试跑](validation/muxia-readme.md) |
 

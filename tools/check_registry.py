@@ -17,6 +17,17 @@ from repository import ROOT, read_file, read_source, require_commit
 
 REGISTRY = ROOT / "registry"
 SOURCES = {"confirmed": "维护者确认", "readme": "README 一级标题", "pending": "待确认"}
+ROLES = {
+    "primary": "主项目", "template": "模板", "content": "内容",
+    "instance": "实际项目", "example": "示例", "module": "模块",
+}
+RELATIONS = {
+    "companion": ("配套于", {"template", "content"}),
+    "managed_by": ("管理工具为", {"content", "instance"}),
+    "generated_from": ("生成自", {"instance"}),
+    "example_of": ("示范对象为", {"example"}),
+    "part_of": ("隶属于", {"module"}),
+}
 IDENTIFIER = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TONED_VOWELS = "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ"
 SYLLABLE = re.compile(rf"[A-ZÜ{TONED_VOWELS.upper()}][a-zü{TONED_VOWELS}]*")
@@ -35,6 +46,27 @@ def check_xia_name(key: str, display_name: str) -> None:
         raise ValueError(f"{key} 的夏系列展示名应使用中文名、一个半角空格和首字母大写的带调连写拼音，例如「规夏 GuīXià」")
 
 
+def check_relationships(projects: dict) -> None:
+    for key, record in projects.items():
+        if record["role"] == "primary":
+            if {"related_project", "relationship", "logo_project"} & record.keys():
+                raise ValueError(f"{key} 是主项目，关联由配套项目登记")
+            continue
+
+        target = record.get("related_project")
+        relation = record.get("relationship")
+        if target == key or target not in projects:
+            raise ValueError(f"{key} 须引用另一个已登记的项目 ID")
+        if relation not in RELATIONS or record["role"] not in RELATIONS[relation][1]:
+            raise ValueError(f"{key} 的关系与项目角色不匹配")
+        # Only generated work can point to an intermediate template.
+        targets = {"primary", "template"} if relation == "generated_from" else {"primary"}
+        if projects[target]["role"] not in targets:
+            raise ValueError(f"{key} 的关联目标角色不匹配：{target}")
+        if "logo_project" in record and record["logo_project"] != target:
+            raise ValueError(f"{key} 共用的标识须来自所关联的项目")
+
+
 def read_projects(source: str | None) -> dict:
     name = "registry/projects.toml"
     if source is not None:
@@ -47,11 +79,12 @@ def read_projects(source: str | None) -> dict:
     if set(data) != {"projects"} or not isinstance(projects, dict) or not projects:
         raise ValueError("登记表须包含 [projects.<id>] 记录")
     names, repositories = set(), set()
-    required = {"display_name", "repository", "name_source"}
+    required = {"display_name", "name_source"}
+    allowed = required | {"series", "repository", "role", "related_project", "relationship", "logo_project"}
     for key, record in projects.items():
         if not IDENTIFIER.fullmatch(key) or not isinstance(record, dict):
             raise ValueError(f"项目 ID 或记录格式错误：{key}")
-        if not required <= record.keys() <= required | {"series"}:
+        if not required <= record.keys() <= allowed:
             raise ValueError(f"{key} 的字段不完整或含未知字段")
         for field, value in record.items():
             if not isinstance(value, str) or not value.isprintable() or not value or value.strip() != value:
@@ -60,50 +93,90 @@ def read_projects(source: str | None) -> dict:
             raise ValueError(f"{key} 的系列 ID 无效")
         if record["name_source"] not in SOURCES:
             raise ValueError(f"{key} 的名称依据无效")
+        # The original registry contained primary projects only.
+        role = record.setdefault("role", "primary")
+        if role not in ROLES:
+            raise ValueError(f"{key} 的项目角色无效")
         # Historical audits use the spelling recorded at that commit.
         if source is None and record.get("series") == "xia":
             check_xia_name(key, record["display_name"])
-        url = record["repository"]
+        name = unicodedata.normalize("NFC", record["display_name"]).casefold()
+        if name in names:
+            raise ValueError(f"{key} 的展示名重复")
+        names.add(name)
+        url = record.get("repository")
+        if url is None:
+            if role == "primary":
+                raise ValueError(f"{key} 缺少主仓库地址")
+            continue
         if not re.fullmatch(r"https://[\w-]+(?:\.[\w-]+)*(?::[0-9]+)?(?:/[\w.-]+){2,}", url):
             raise ValueError(f"{key} 应使用公开仓库的 HTTPS 地址")
         parsed = urlsplit(url)
         if not parsed.hostname or parsed.port == 0 or {"..", "."}.intersection(parsed.path.split("/")):
             raise ValueError(f"{key} 的仓库地址无效")
-        name = unicodedata.normalize("NFC", record["display_name"]).casefold()
         repository = url.casefold().removesuffix(".git")
-        if name in names or repository in repositories:
-            raise ValueError(f"{key} 的展示名或仓库重复")
-        names.add(name)
+        if repository in repositories:
+            raise ValueError(f"{key} 的仓库重复")
         repositories.add(repository)
+    check_relationships(projects)
     return projects
+
+
+def table_name(record: dict) -> str:
+    return re.sub(r"([\\|`*_\[\]])", r"\\\1", escape(record["display_name"]))
+
+
+def repository_link(record: dict) -> str:
+    url = record.get("repository")
+    if not url:
+        return "公开入口待确认"
+    return f"[{url.rsplit('/', 1)[-1]}]({url})"
 
 
 def index_text(projects: dict) -> str:
     rows = [
         "# 项目登记",
         "",
-        "夏系列展示名按[项目命名规范](../docs/project-naming.md#夏系列正式展示名)登记。项目实际采用的规范、版本和例外以各自的开发入口为准。",
+        "按本仓 ID 查找名称和入口，再按关联关系定位主项目。各仓实际采用的规范、版本和例外以各自的开发入口为准。",
+        "",
+        "## 主项目",
         "",
         "| 项目 ID | 展示名 | 名称依据 | 系列 | 主仓库 |",
         "| --- | --- | --- | --- | --- |",
     ]
+    related = []
     for key, record in projects.items():
-        name = re.sub(r"([\\|`*_\[\]])", r"\\\1", escape(record["display_name"]))
-        url = record["repository"]
+        name = table_name(record)
+        link = repository_link(record)
         source = SOURCES[record["name_source"]]
-        repository = url.rsplit("/", 1)[-1]
-        rows.append(f"| `{key}` | {name} | {source} | {record.get('series', '—')} | [{repository}]({url}) |")
+        if record["role"] == "primary":
+            rows.append(f"| `{key}` | {name} | {source} | {record.get('series', '—')} | {link} |")
+            continue
+        target = projects[record["related_project"]]
+        relation = RELATIONS[record["relationship"]][0]
+        target_name = table_name(target)
+        if "repository" in target:
+            target_name = f"[{target_name}]({target['repository']})"
+        related.append(
+            f"| `{key}` | {name} | {source} | {ROLES[record['role']]} | "
+            f"{relation} {target_name} | {link} |"
+        )
+    if related:
+        rows.extend([
+            "", "## 配套与关联项目", "",
+            "| 项目 ID | 本仓展示名 | 名称依据 | 角色 | 关系与目标 | 本仓入口 |",
+            "| --- | --- | --- | --- | --- | --- |",
+            *related,
+        ])
     return "\n".join(rows) + """
 
 ## 登记与核对
 
-在 [projects.toml](projects.toml) 增改记录。项目 ID 和可选的 `series` 使用小写字母、数字和连字符。`display_name` 填完整展示名，`repository` 填公开主仓库的 HTTPS 地址。
-
-`name_source` 取 `confirmed`（维护者已确认）、`readme`（依据项目一级标题）或 `pending`（候选名，待确认）。只有图标等间接依据时用 `pending`。已确认的展示名是核对基准，旧文档的写法差异在对应项目中记录。
+按[项目命名规范](../docs/project-naming.md)和[登记规则](../docs/project-index.md)修改 [projects.toml](projects.toml)。主项目名称或地址变化时，按项目 ID 引用它的配套项可统一查到新值。本仓名称、发布版本和许可各自核对。
 
 在规夏仓库根目录使用 Python 3.11 或更高版本。修改登记后用 `python3 tools/check_registry.py --write` 重新生成本页，运行 `python3 tools/check_registry.py` 检查登记与索引是否一致。
 
-运行 `python3 tools/check_registry.py --readme guixia README.md` 可核对指定项目的一级标题和可识别的品牌图替代文本。替换项目 ID 与文件路径即可检查其他项目。脚本按图像地址或 Logo 标注识别品牌图，复杂排版需人工复核。
+运行 `python3 tools/check_registry.py --readme guixia README.md` 核对一级标题和可识别的品牌图替代文本。配套仓请使用自己的 ID。多图对应关系、章节适用性和跨仓说明按 [README 规范](../docs/project-readme.md#主项目与配套项目)复核。
 """
 
 
@@ -118,7 +191,31 @@ class HeaderImages(HTMLParser):
             self.images.append((image.get("alt") or "", image.get("src") or ""))
 
 
-def check_readme(record: dict, path: Path) -> None:
+def check_logos(images: list, title: str, logo: dict | None) -> None:
+    names = set()
+    for alt, url in images:
+        if not alt or re.search(r"shields\.io|badge", url, re.I):
+            continue
+        if re.search(r"logo|wordmark|primary|brand", url.split("?")[0], re.I) or alt.lower().endswith(" logo"):
+            names.add(alt.strip())
+    if not names:
+        return
+    if logo and logo["name_source"] == "pending":
+        raise ValueError(f"品牌图名称待确认：{logo['display_name']}")
+
+    # A companion can display its own mark next to the shared one.
+    expected = logo["display_name"] if logo else title
+    matched = set()
+    for alt in names:
+        label = alt if alt in {title, expected} else re.sub(r"\s+logo$", "", alt, flags=re.I)
+        if label not in {title, expected}:
+            raise ValueError(f"品牌图替代文本「{alt}」与登记名不一致，请核对「{expected}」")
+        matched.add(label)
+    if expected not in matched:
+        raise ValueError(f"请核对共用标识的替代文本，应包含登记名「{expected}」")
+
+
+def check_readme(record: dict, path: Path, logo: dict | None = None) -> None:
     expected = record["display_name"]
     if record["name_source"] == "pending":
         raise ValueError(f"展示名待确认：{expected}")
@@ -147,14 +244,7 @@ def check_readme(record: dict, path: Path) -> None:
     references = dict(re.findall(r"^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)", body, re.M))
     for alt, key in re.findall(r"!\[([^\]]*)\]\[([^\]]*)\]", header):
         parser.images.append((unescape(alt), references.get(key or alt, "")))
-    for alt, url in parser.images:
-        if not alt or re.search(r"shields\.io|badge", url, re.I):
-            continue
-        logo_path = re.search(r"logo|wordmark|primary", url.split("?")[0], re.I)
-        if not logo_path and not alt.lower().endswith(" logo"):
-            continue
-        if alt.strip() != expected and re.sub(r"\s+logo$", "", alt.strip(), flags=re.I) != expected:
-            raise ValueError(f"品牌图替代文本「{alt}」与登记名「{expected}」不一致")
+    check_logos(parser.images, expected, logo)
 
 
 def main():
@@ -171,7 +261,9 @@ def main():
         key, filename = args.readme
         if key not in projects:
             raise ValueError(f"项目尚未登记：{key}")
-        check_readme(projects[key], Path(filename))
+        record = projects[key]
+        logo = projects[record["logo_project"]] if "logo_project" in record else None
+        check_readme(record, Path(filename), logo)
         print(f"{key} 的 README 标题与可识别的品牌图名称检查通过")
         return
     index = REGISTRY / "README.md"
@@ -184,10 +276,16 @@ def main():
         return
     name = "registry/README.md"
     current = read_source(args.source, name) if args.source else read_file(name)
-    if current.decode("utf-8").replace("\r\n", "\n") != content:
+    actual = current.decode("utf-8").replace("\r\n", "\n")
+    if args.source:
+        # Older index versions have different introductory text and instructions.
+        actual = [line for line in actual.splitlines() if line.startswith("|")]
+        content = [line for line in content.splitlines() if line.startswith("|")]
+    if actual != content:
         raise ValueError("项目索引与登记表不一致，请核对源版本或用 --write 重新生成工作区索引")
     pending = sum(record["name_source"] == "pending" for record in projects.values())
-    print(f"登记与索引一致，共 {len(projects)} 个项目，其中 {pending} 个名称待确认")
+    missing_url = sum("repository" not in record for record in projects.values())
+    print(f"登记与索引一致，共 {len(projects)} 个项目，{pending} 个名称、{missing_url} 个公开入口待确认")
 
 
 if __name__ == "__main__":

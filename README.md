@@ -4,31 +4,45 @@
 
 # 规夏 GuīXià
 
-供项目维护者和 Agent 按需采用的开发规范、文档模板与 Skills
+为项目维护者和 Agent 提供可按需采用的开发规范、文档模板与创作 Skills。
 
 <sub>公开试用</sub>
 
-**目录** · [快速开始](#快速开始) · [规范索引](#规范索引) · [Skills](#skills) · [在其他项目中采用](#在其他项目中采用)
+[快速开始](#快速开始) · [项目接入](#在其他项目中采用) · [规范索引](#规范索引) · [Skills](#skills) · [开发与维护](#开发与维护) · [许可与署名](#许可与署名)
 
 </div>
 
 ## 快速开始
 
-从下方[规范索引](#规范索引)选一条与你的任务有关的规则。例如，审查项目 README 时，打开[README 规范](docs/project-readme.md)，逐项核对项目用途、第一条上手路径和使用边界。
+**先做一次 README 审查。** 打开 [README 规范](docs/project-readme.md)，沿着目标项目的首页找到第一条可用路径。比如，第一次运行工具前需要安装依赖，就检查读者能否在运行命令之前看到安装步骤。
+
+也可以把规范和待审查的 README 一起交给 Agent，发送下面这段话。
+
+> 请按随附的规夏 README 规范做只读审查。先说明读者能完成的第一件事，再逐项列出规则、证据、结论和建议。区分必备信息与排版建议，说明哪些内容不适用，缺少证据时标为待确认。
+
+## 在其他项目中采用
+
+先选一项规范，固定到已核对的 Git 提交试用。在项目的 `AGENTS.md` 中写明触发条件和读取入口。例如，编写或审查根目录 README 时才读取 README 规范。待[发布清单](latest/manifest.json)收录所需规范后，也可以跟随发布版。
+
+主项目和配套仓库各自选择采用范围。核对名称时，先在[项目登记](registry/README.md)找到本仓，再按需查关联项目。例如，养夏 YǎngXià 介绍系统的使用方法，养夏计划模板直接引导读者选取计划。
+
+[接入示例](docs/adoption.md#只接入-readme-规范) · [主项目与配套项目](docs/project-readme.md#主项目与配套项目) · [最新发布规范](latest/)
 
 ## 规范索引
 
 | 要做什么 | 规范或模板 |
 | --- | --- |
-| 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) · [项目登记](registry/README.md) |
-| 编写或审查 README | [README 规范](docs/project-readme.md) |
+| 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) · [登记规则](docs/project-index.md) |
+| 编写或审查 README | [信息展示顺序](docs/project-readme.md#信息展示顺序) · [交付前核对](docs/project-readme.md#交付前核对) |
 | 评估改动、审查与验收 | [开发流程](docs/development-workflow.md) · [变更单模板](docs/templates/change-brief.md) |
 | 用不同 Agent 交接或审查文档 | [跨 Agent 文档约定](docs/project-standard.md) · [试跑与判定表](docs/validation/cross-agent-trial.md) |
 | 开发或维护 Skill | [Skill 维护](docs/skill-maintenance.md) |
 
-[完整规范索引](docs/README.md) · [规夏仓库的 Agent 开发入口](AGENTS.md)
+[完整规范索引](docs/README.md)
 
 ## Skills
+
+从各项的 `SKILL.md` 查看适用情形和依赖。需要安装时，按宿主要求使用所选版本的完整目录。安装和升级由使用方单独执行。
 
 | 任务 | Skill 入口 |
 | --- | --- |
@@ -40,10 +54,19 @@
 | 管理自媒体账号、协作与排程 | [自媒体运营](skills/manage-media-operations/SKILL.md) |
 | 从参考素材提取和应用设计规则 | [Design DNA](skills/design-dna/SKILL.md) |
 
-打开所选 Skill 的 `SKILL.md` 查看适用情形和依赖。安装与同步在实际使用的宿主中另行处理。
+## 开发与维护
 
-## 在其他项目中采用
+维护规夏时，先按 [Agent 开发入口](AGENTS.md) 选择任务。使用 Git 和 Python 3.11 或更高版本，在仓库根目录运行以下命令，核对登记表、规夏首页名称和仓库内部链接。
 
-先选一项规范做只读审查。例如，只在编写或审查根目录 README 时读取对应规则。项目可以跟随已发布的规范，也可以固定在一个 Git 提交。发布清单为空时可用固定提交试用。
+```sh
+python3 tools/check_registry.py
+python3 tools/check_registry.py --readme guixia README.md
+python3 tools/check_links.py
+```
 
-[接入示例](docs/adoption.md#只接入-readme-规范) · [最新发布规范](latest/) · [项目登记](registry/README.md) · [维护工具](tools/README.md)
+[维护工具与发布步骤](tools/README.md) · [按需读取试跑记录](docs/validation/muxia-readme.md)
+
+## 许可与署名
+
+- **Design DNA**　该 Skill 随附 MIT 许可，版权署名为 `Copyright (c) 2026 the design-dna authors`。[许可原文](skills/design-dna/LICENSE)
+- **页首标识**　规夏图样署名为「夏 Xià」，适用《允夏品牌标识展示许可证》`2026.11.30`。[图样来源](https://github.com/XiaTian-X/xia-logo/blob/6156595e5b722fb5307e733b2fd55d980b73316f/guixia/releases/r1/layouts/primary.svg) · [使用声明](https://github.com/XiaTian-X/xia-logo#使用声明) · [展示许可全文](https://github.com/XiaTian-X/xia-logo/blob/main/LICENSE.md)
