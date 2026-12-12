@@ -33,6 +33,7 @@
 | 要做什么 | 规范或模板 |
 | --- | --- |
 | 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) · [登记规则](docs/project-index.md) |
+| 规范个人署名和前后空格 | [个人署名](docs/personal-attribution.md) · [历史原文与审查](docs/personal-attribution.md#历史原文与审查) |
 | 编写或审查 README | [信息展示顺序](docs/project-readme.md#信息展示顺序) · [交付前核对](docs/project-readme.md#交付前核对) |
 | 评估改动、审查与验收 | [开发流程](docs/development-workflow.md) · [变更单模板](docs/templates/change-brief.md) |
 | 用不同 Agent 交接或审查文档 | [跨 Agent 文档约定](docs/project-standard.md) · [试跑与判定表](docs/validation/cross-agent-trial.md) |
@@ -69,4 +70,4 @@ python3 tools/check_links.py
 ## 许可与署名
 
 - **Design DNA**　该 Skill 随附 MIT 许可，版权署名为 `Copyright (c) 2026 the design-dna authors`。[许可原文](skills/design-dna/LICENSE)
-- **页首标识**　规夏图样署名为「夏 Xià」，适用《允夏品牌标识展示许可证》`2026.11.30`。[图样来源](https://github.com/XiaTian-X/xia-logo/blob/6156595e5b722fb5307e733b2fd55d980b73316f/guixia/releases/r1/layouts/primary.svg) · [使用声明](https://github.com/XiaTian-X/xia-logo#使用声明) · [展示许可全文](https://github.com/XiaTian-X/xia-logo/blob/main/LICENSE.md)
+- **页首标识**　规夏图样署名为 夏 Xià，适用《允夏品牌标识展示许可证》`2026.11.30`。[图样来源](https://github.com/XiaTian-X/xia-logo/blob/6156595e5b722fb5307e733b2fd55d980b73316f/guixia/releases/r1/layouts/primary.svg) · [使用声明](https://github.com/XiaTian-X/xia-logo#使用声明) · [展示许可全文](https://github.com/XiaTian-X/xia-logo/blob/main/LICENSE.md)

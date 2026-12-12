@@ -7,6 +7,7 @@
 | 维护规夏规范、跨 Agent 生成或审查文档 | [项目规范与跨 Agent 文档约定](project-standard.md) |
 | 了解改动、审查、验证和交付怎么做 | [开发流程](development-workflow.md) |
 | 定义中文显示名、仓库名和程序标识 | [项目命名](project-naming.md) |
+| 核对个人署名、正文间距或历史引文 | [个人署名](personal-attribution.md) |
 | 写一份能让读者马上上手的 README | [README 规范](project-readme.md) |
 | 修改或复用规夏里的 Skills | [Skill 维护](skill-maintenance.md) |
 | 检查不同 Agent 是否读到并执行规夏 | [试跑样例与判定表](validation/cross-agent-trial.md) |

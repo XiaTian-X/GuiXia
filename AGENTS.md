@@ -13,6 +13,7 @@
 | 任务 | 必读 |
 | --- | --- |
 | 命名、审查项目名称或更新登记 | [项目命名](docs/project-naming.md) · [登记与核对](registry/README.md#登记与核对) |
+| 编写、修改或审查个人署名 | [个人署名](docs/personal-attribution.md) |
 | 编写或审查 README | [README 规范](docs/project-readme.md) |
 | 新增、修改或同步 Skill | [Skill 维护](docs/skill-maintenance.md) |
 | 在其他项目采用规夏 | [接入指南](docs/adoption.md) |
