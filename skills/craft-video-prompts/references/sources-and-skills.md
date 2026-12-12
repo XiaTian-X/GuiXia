@@ -20,6 +20,8 @@
 | [MiniMax 官方视频 reference](https://github.com/MiniMax-AI/skills/blob/main/skills/frontend-dev/references/minimax-video-guide.md) | 参考镜头与参数分离；文件中的旧版“最新”称谓及矛盾示例不照搬 |
 | [Seedance 2.5 官方指南](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) | 已读官方推荐 sd25-pe 与分发地址；未读到分发包正文，不能声称审计了官方完整 skill |
 | [Wan3.0 官方提示指南](https://help.aliyun.com/zh/model-studio/wan3-video-generation-prompt-guide) | 已读任务分类、素材指代和官方 wan3-pe 分发说明；未下载或审计该包，不把指南可读等同于完整 Skill 已审核 |
+| [官方 HappyWan PE 中文](https://www.happywan.cn/.well-known/agent-skills/happywan-pe/SKILL.md)・[英文](https://www.happywan.com/.well-known/agent-skills/happywan-pe-en/SKILL.md) | 只读对照提示词方法。吸收简单/复杂分流、素材绑定、台词保护与改动范围检查；不继承更新命令、网页字段或未证实兼容性。 |
+| [官方 HappyWan 白模预演 Skill](https://www.happywan.cn/.well-known/agent-skills/happywan-clay-render/SKILL.md) | 只读区分制作白模与使用既有白模；前者交付预演视频及可编辑工程，后者只采用用户指定的动作/站位/镜头。不安装、不执行、不打包。 |
 | [社区 video-prompt-skill](https://github.com/lostinheaven-knt/video-prompt-skill/blob/main/SKILL.md) | 只借鉴按任务/平台组织资料的思路；未全量审查深层文件，不采用固定模型排行、必经多轮问答或未经核验的能力表 |
 
 以上资源是研究来源；本技能正文、流程和示例重新编写。没有引入第三方脚本，也不把公开命令当作用户授权。若之后要复制代码或原文，先核实许可和所需署名；不能因公开可见就推定可任意再分发。

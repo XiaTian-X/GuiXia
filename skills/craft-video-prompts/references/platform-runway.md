@@ -8,6 +8,7 @@
 - Gen-4 旧指南以输入图片加运动描述为中心；用户确实选择旧版时再按该版本处理。[R5]
 - Aleph 编辑、Act 系列表演及参考角色工具是不同工作流。不能把 Gen-4.5 图生写法与它们的能力或素材入口合并。
 - Runway 也承载第三方视频模型。先读实际模型及 Tools／Workflows／Agent 入口；同模型在不同页面暴露的输入和设置可能不同。Agent 自动选模型时，不把“Runway”当成 Gen-4.5。[R7]
+- Runway Dev 中使用 HappyWan 时读 [HappyWan 档案](platform-happywan.md) 的 Runway Dev API 分支；这些规则不代表 Tools／Workflows／Agent 网页开放了同一组控件。
 
 ## Gen-4.5：实际改写
 

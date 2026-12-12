@@ -1,6 +1,6 @@
 ---
 name: craft-video-prompts
-description: 用日常语言帮助用户构思、编写、迁移和修改 AI 视频生成提示词，并按实际视频平台、模型版本、网页/App/API或第三方入口匹配写法与设置。覆盖文生视频、图生视频、首尾帧、多段短片动作衔接、角色/动作/风格参考、多镜头、对白音效、循环、续写及生成式视频编辑；适配 Grok Imagine、即梦/Seedance、可灵、海螺/MiniMax、万相/Wan、百炼/HappyHorse、Runway、Google Veo/Gemini Omni、Vidu、Firefly、Luma等，处理其他平台时核验官方资料。支持按生成结果诊断改词；仅调研或审查时只完成该任务。纯剪辑转码、字幕制作、音频转写、静态图片或纯音乐提示词、内容提示水印标准不进入视频创作流程。
+description: 用日常语言帮助用户构思、编写、迁移和修改 AI 视频生成提示词，并按实际视频平台、模型版本、网页/App/API或第三方入口匹配写法与设置。覆盖文生视频、图生视频、首尾帧、多段短片动作衔接、角色/动作/风格参考、多镜头、对白音效、循环、续写及生成式视频编辑；适配 Grok Imagine、即梦/Seedance、可灵、海螺/MiniMax、万相/Wan、百炼/HappyHorse、HappyWan、Runway、Google Veo/Gemini Omni、Vidu、Firefly、Luma等，处理其他平台时核验官方资料。支持按生成结果诊断改词；仅调研或审查时只完成该任务。纯剪辑转码、字幕制作、音频转写、静态图片或纯音乐提示词、内容提示水印标准不进入视频创作流程。
 ---
 
 # 视频生成提示词
@@ -40,7 +40,8 @@ description: 用日常语言帮助用户构思、编写、迁移和修改 AI 视
 | 可灵、Kling、Vidu | [可灵与 Vidu](references/platform-kling-vidu.md) |
 | 海螺、Hailuo、MiniMax | [MiniMax 平台](references/platform-minimax.md) |
 | 通义万相、Wan、开源 Wan 工作流 | [万相平台](references/platform-wan.md) |
-| 阿里云百炼、HappyHorse | [百炼与 HappyHorse](references/platform-bailian-happyhorse.md)；先识别模型系列，Wan 再读万相档案 |
+| 阿里云百炼、HappyHorse | [百炼与 HappyHorse](references/platform-bailian-happyhorse.md)；先识别模型系列，Wan 或 HappyWan 改读各自档案 |
+| HappyWan、HappyWan Prime、官网或第三方入口中的 HappyWan | [HappyWan 独立适配](references/platform-happywan.md)；宿主实际开放的字段和能力优先 |
 | Runway、Gen 系列、Aleph、Act | [Runway 平台](references/platform-runway.md)；使用其他厂商模型时同时读相应模型档案 |
 | Google Veo、Flow、Gemini、AI Studio、Gemini Omni、Google Cloud | [Google 视频平台](references/platform-google.md) |
 | Adobe Firefly、Luma、Dream Machine、Ray | [Firefly 与 Luma](references/platform-firefly-luma.md) |
