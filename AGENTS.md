@@ -18,7 +18,7 @@
 | 新增、修改或同步 Skill | [Skill 维护](docs/skill-maintenance.md) |
 | 在其他项目采用规夏 | [接入指南](docs/adoption.md) |
 | 检查仓库或准备规范发布 | [维护工具与发布步骤](tools/README.md) |
-| 维护规夏规范、跨 Agent 编写文档或汇总审查结果 | [项目规范与跨 Agent 文档约定](docs/project-standard.md) |
+| 维护规夏规范、跨 Agent 编写文档或汇总跨主题审查结果 | [项目规范与跨 Agent 文档约定](docs/project-standard.md) |
 
 ## 交付前
 

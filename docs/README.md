@@ -11,6 +11,7 @@
 | 编写或审查 README，定位生成内容的修改来源 | [README 规范](project-readme.md) · [维护方式](project-readme.md#维护方式与生成来源) · [许可顺序](project-readme.md#许可提示与完整声明) |
 | 修改或复用规夏里的 Skills | [Skill 维护](skill-maintenance.md) |
 | 检查不同 Agent 是否读到并执行规夏 | [试跑样例与判定表](validation/cross-agent-trial.md) |
+| 复测生成协作、许可布局、署名和只读判定 | [文档审查验收案例](validation/document-review-cases.md) |
 | 查展示名、配套仓库和项目关系 | [项目登记](../registry/README.md) · [角色与关系](project-index.md#角色与关系) |
 | 检查仓库或准备规范发布 | [维护工具](../tools/README.md) |
 | 查看按需读取的实测情况 | [幕夏隔离试跑](validation/muxia-readme.md) |
