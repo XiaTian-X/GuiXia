@@ -14,11 +14,11 @@
 | --- | --- |
 | 编写或审查项目名称、GitHub About，或更新登记 | [项目命名](docs/project-naming.md) · [登记与核对](registry/README.md#登记与核对) |
 | 编写、修改或审查个人署名 | [个人署名](docs/personal-attribution.md) |
-| 编写或审查 README | [README 规范](docs/project-readme.md) |
+| 编写或审查 README，或通过配置、模板改变首页内容 | [README 规范](docs/project-readme.md) |
 | 新增、修改或同步 Skill | [Skill 维护](docs/skill-maintenance.md) |
 | 在其他项目采用规夏 | [接入指南](docs/adoption.md) |
 | 检查仓库或准备规范发布 | [维护工具与发布步骤](tools/README.md) |
-| 维护规夏规范或跨 Agent 编写文档 | [项目规范与跨 Agent 文档约定](docs/project-standard.md) |
+| 维护规夏规范、跨 Agent 编写文档或汇总审查结果 | [项目规范与跨 Agent 文档约定](docs/project-standard.md) |
 
 ## 交付前
 

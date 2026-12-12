@@ -2,6 +2,7 @@
 
 import argparse
 from html import escape, unescape
+from html.entities import html5
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -31,10 +32,25 @@ RELATIONS = {
 IDENTIFIER = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TONED_VOWELS = "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ"
 SYLLABLE = re.compile(rf"[A-ZÜ{TONED_VOWELS.upper()}][a-zü{TONED_VOWELS}]*")
+MARKDOWN_ENTITY = re.compile(r"&(?:#[0-9]{1,7}|#[xX][0-9A-Fa-f]{1,6}|[A-Za-z][A-Za-z0-9]+);")
+
+
+def nfc(text: str) -> str:
+    """Compare canonically equivalent spellings without folding whitespace."""
+    return unicodedata.normalize("NFC", text)
+
+
+def markdown_text(text: str) -> str:
+    """Unlike HTML, Markdown requires a complete, semicolon-terminated entity."""
+    def decode(match: re.Match) -> str:
+        token = match[0]
+        return unescape(token) if token.startswith("&#") else html5.get(token[1:], token)
+
+    return MARKDOWN_ENTITY.sub(decode, text)
 
 
 def check_xia_name(key: str, display_name: str) -> None:
-    chinese, _, pinyin = unicodedata.normalize("NFC", display_name).partition(" ")
+    chinese, _, pinyin = nfc(display_name).partition(" ")
     syllables = SYLLABLE.findall(pinyin)
     if (
         not re.fullmatch(r"[\u3400-\u4dbf\u4e00-\u9fff]*夏", chinese)
@@ -100,7 +116,7 @@ def read_projects(source: str | None) -> dict:
         # Historical audits use the spelling recorded at that commit.
         if source is None and record.get("series") == "xia":
             check_xia_name(key, record["display_name"])
-        name = unicodedata.normalize("NFC", record["display_name"]).casefold()
+        name = nfc(record["display_name"]).casefold()
         if name in names:
             raise ValueError(f"{key} 的展示名重复")
         names.add(name)
@@ -196,18 +212,19 @@ def check_logos(images: list, title: str, logo: dict | None) -> None:
     for alt, url in images:
         if not alt or re.search(r"shields\.io|badge", url, re.I):
             continue
-        if re.search(r"logo|wordmark|primary|brand", url.split("?")[0], re.I) or alt.lower().endswith(" logo"):
-            names.add(alt.strip())
+        if (re.search(r"logo|wordmark|primary|brand", url.split("?")[0], re.I)
+                or alt.rstrip().lower().endswith(" logo")):
+            names.add(nfc(alt))
     if not names:
         return
     if logo and logo["name_source"] == "pending":
         raise ValueError(f"品牌图名称待确认：{logo['display_name']}")
 
     # A companion can display its own mark next to the shared one.
-    expected = logo["display_name"] if logo else title
+    expected = nfc(logo["display_name"]) if logo else title
     matched = set()
     for alt in names:
-        label = alt if alt in {title, expected} else re.sub(r"\s+logo$", "", alt, flags=re.I)
+        label = alt if alt in {title, expected} else re.sub(r" logo\Z", "", alt, flags=re.I)
         if label not in {title, expected}:
             raise ValueError(f"品牌图替代文本「{alt}」与登记名不一致，请核对「{expected}」")
         matched.add(label)
@@ -216,7 +233,7 @@ def check_logos(images: list, title: str, logo: dict | None) -> None:
 
 
 def check_readme(record: dict, path: Path, logo: dict | None = None) -> None:
-    expected = record["display_name"]
+    expected = nfc(record["display_name"])
     if record["name_source"] == "pending":
         raise ValueError(f"展示名待确认：{expected}")
     body = prose(path.read_text(encoding="utf-8-sig"))
@@ -230,20 +247,24 @@ def check_readme(record: dict, path: Path, logo: dict | None = None) -> None:
         raise ValueError(f"页首缺少一级标题，应为「{expected}」")
     title = next(group for group in heading.groups() if group is not None)
     if heading[1]:
-        title = re.sub(r"\s+#+\s*$", "", title)
-    title = unescape(re.sub(r"<[^>]+>", "", title)).strip()
+        title = re.sub(r"[ \t]+#+[ \t]*$", "", title)
+    # Strip heading syntax before decoding entities so unexpected spaces survive.
+    title = re.sub(r"<[^>]+>", "", title.strip(" \t\r\n"))
+    title = unescape(title) if heading[2] else markdown_text(title)
     title = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", title)
     if title.startswith(("**", "__")) and title.endswith(title[:2]):
         title = title[2:-2]
-    if title != expected:
+    if nfc(title) != expected:
+        if record["name_source"] == "readme":
+            raise ValueError(f"名称待确认：当前一级标题「{title}」与从旧标题登记的「{expected}」不一致")
         raise ValueError(f"一级标题「{title}」与登记名「{expected}」不一致")
     parser = HeaderImages()
     parser.feed(header)
     for alt, url in re.findall(r"!\[([^\]]*)\]\(([^)\s]+)", header):
-        parser.images.append((unescape(alt), url))
+        parser.images.append((markdown_text(alt), url))
     references = dict(re.findall(r"^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)", body, re.M))
     for alt, key in re.findall(r"!\[([^\]]*)\]\[([^\]]*)\]", header):
-        parser.images.append((unescape(alt), references.get(key or alt, "")))
+        parser.images.append((markdown_text(alt), references.get(key or alt, "")))
     check_logos(parser.images, expected, logo)
 
 

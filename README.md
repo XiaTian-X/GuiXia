@@ -18,11 +18,11 @@
 
 也可以把规范和待审查的 README 一起交给 Agent，发送下面这段话。
 
-> 请按随附的规夏 README 规范做只读审查。先说明读者能完成的第一件事，再逐项列出规则、证据、结论和建议。区分必备信息与排版建议，说明哪些内容不适用，缺少证据时标为待确认。
+> 请按随附的规夏 README 规范做只读审查。先说明读者能完成的第一件事，再逐项列出规则、位置、证据、判定和建议。区分必须项与建议项。若页面由工具生成，请指出应修改的来源，无法确认的部分标为待确认。
 
 ## 在其他项目中采用
 
-先选一项规范，固定到已核对的 Git 提交试用。在项目的 `AGENTS.md` 中写明触发条件和读取入口。例如，编写或审查根目录 README 时才读取 README 规范。待[发布清单](latest/manifest.json)收录所需规范后，也可以跟随发布版。
+先选一项规范，固定到已核对的 Git 提交试用。在项目的 `AGENTS.md` 中写明触发条件和读取入口。例如，审查或改动首页时才读取 README 规范，包括通过模板改变首页的情况。待[发布清单](latest/manifest.json)收录所需规范后，也可以跟随发布版。
 
 主项目和配套仓库各自选择采用范围。核对名称时，先在[项目登记](registry/README.md)找到本仓，再按需查关联项目。例如，读者可以在 养夏 YǎngXià 了解系统用法，也可以直接在养夏计划模板中选取计划。
 
@@ -34,9 +34,9 @@
 | --- | --- |
 | 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) · [名称间距](docs/project-naming.md#项目名称前后的间距) · [登记规则](docs/project-index.md) |
 | 规范个人署名和前后空格 | [个人署名](docs/personal-attribution.md) · [历史原文与审查](docs/personal-attribution.md#历史原文与审查) |
-| 编写或审查 README | [信息展示顺序](docs/project-readme.md#信息展示顺序) · [交付前核对](docs/project-readme.md#交付前核对) |
+| 编写或审查 README | [信息展示顺序](docs/project-readme.md#信息展示顺序) · [维护方式与生成来源](docs/project-readme.md#维护方式与生成来源) · [交付前核对](docs/project-readme.md#交付前核对) |
 | 评估改动、审查与验收 | [开发流程](docs/development-workflow.md) · [变更单模板](docs/templates/change-brief.md) |
-| 用不同 Agent 交接或审查文档 | [跨 Agent 文档约定](docs/project-standard.md) · [试跑与判定表](docs/validation/cross-agent-trial.md) |
+| 用不同 Agent 交接或审查文档 | [跨 Agent 文档约定](docs/project-standard.md) · [审查判定](docs/project-standard.md#文档维护与审查判定) · [试跑与判定表](docs/validation/cross-agent-trial.md) |
 | 开发或维护 Skill | [Skill 维护](docs/skill-maintenance.md) |
 
 [完整规范索引](docs/README.md)

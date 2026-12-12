@@ -4,11 +4,11 @@
 
 | 我想做什么 | 从哪里开始 |
 | --- | --- |
-| 维护规夏规范、跨 Agent 生成或审查文档 | [项目规范与跨 Agent 文档约定](project-standard.md) |
+| 维护规夏规范、跨 Agent 审查文档 | [项目规范与跨 Agent 文档约定](project-standard.md) · [审查判定](project-standard.md#文档维护与审查判定) |
 | 了解改动、审查、验证和交付怎么做 | [开发流程](development-workflow.md) |
 | 确定展示名、仓库名和程序标识，核对 GitHub 简介 | [项目命名](project-naming.md) · [GitHub About](project-naming.md#github-about) |
 | 核对个人署名、正文间距或历史引文 | [个人署名](personal-attribution.md) |
-| 写一份能让读者马上上手的 README | [README 规范](project-readme.md) |
+| 编写或审查 README，定位生成内容的修改来源 | [README 规范](project-readme.md) · [维护方式](project-readme.md#维护方式与生成来源) · [许可顺序](project-readme.md#许可提示与完整声明) |
 | 修改或复用规夏里的 Skills | [Skill 维护](skill-maintenance.md) |
 | 检查不同 Agent 是否读到并执行规夏 | [试跑样例与判定表](validation/cross-agent-trial.md) |
 | 查展示名、配套仓库和项目关系 | [项目登记](../registry/README.md) · [角色与关系](project-index.md#角色与关系) |
@@ -17,10 +17,7 @@
 
 ## 怎样读规则
 
-- **必须**：采用该规范后，适用时要满足；未满足时记录差异或经确认的例外。
-- **建议**：有明确收益时采用；不符合不等于失败。
-- **不适用**：规则依赖的场景不存在，例如纯文档项目无需启动命令。审查时写清原因。
-- **待确认**：缺少证据，暂不判断为通过或不通过。示例是示例，不是默认值。
+**必须**和**建议**表示要求的级别。采用的必须项用于验收，建议项按实际收益选择。示例只说明一种做法。按[审查判定](project-standard.md#文档维护与审查判定)分别记录通过、不通过、待确认或不适用。
 
 ## 其他项目怎么采用
 
