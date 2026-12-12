@@ -24,7 +24,7 @@
 
 先选一项规范，固定到已核对的 Git 提交试用。在项目的 `AGENTS.md` 中写明触发条件和读取入口。例如，编写或审查根目录 README 时才读取 README 规范。待[发布清单](latest/manifest.json)收录所需规范后，也可以跟随发布版。
 
-主项目和配套仓库各自选择采用范围。核对名称时，先在[项目登记](registry/README.md)找到本仓，再按需查关联项目。例如，养夏 YǎngXià 介绍系统的使用方法，养夏计划模板直接引导读者选取计划。
+主项目和配套仓库各自选择采用范围。核对名称时，先在[项目登记](registry/README.md)找到本仓，再按需查关联项目。例如，读者可以在 养夏 YǎngXià 了解系统用法，也可以直接在养夏计划模板中选取计划。
 
 [接入示例](docs/adoption.md#只接入-readme-规范) · [主项目与配套项目](docs/project-readme.md#主项目与配套项目) · [最新发布规范](latest/)
 
@@ -32,7 +32,7 @@
 
 | 要做什么 | 规范或模板 |
 | --- | --- |
-| 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) · [登记规则](docs/project-index.md) |
+| 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) · [名称间距](docs/project-naming.md#项目名称前后的间距) · [登记规则](docs/project-index.md) |
 | 规范个人署名和前后空格 | [个人署名](docs/personal-attribution.md) · [历史原文与审查](docs/personal-attribution.md#历史原文与审查) |
 | 编写或审查 README | [信息展示顺序](docs/project-readme.md#信息展示顺序) · [交付前核对](docs/project-readme.md#交付前核对) |
 | 评估改动、审查与验收 | [开发流程](docs/development-workflow.md) · [变更单模板](docs/templates/change-brief.md) |

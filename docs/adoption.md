@@ -34,7 +34,7 @@
 仅采用 README 规范的项目可将以下约定写入自己的 `AGENTS.md`。示例使用规夏的 GitHub 仓库，首次接入时核对清单已收录该规范。使用 Gitea 镜像时，将两处地址换成同一镜像可读取原始文件的地址。
 
 ```markdown
-## 采用规夏 GuīXià 的 README 规范
+## 采用 规夏 GuīXià 的 README 规范
 
 - 编写、修改或审查根目录 `README.md` 时采用本规范。仅处理业务代码或查阅启动命令时跳过。
 - 触发后读取 `https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/latest/manifest.json`，查找 `files` 中的 `docs/project-readme.md`。
