@@ -1,0 +1,41 @@
+[projects.guixia]
+display_name = "规夏 GuīXià"
+repository = "https://github.com/XiaTian-X/GuiXia"
+series = "xia"
+name_source = "confirmed"
+
+[projects.muxia]
+display_name = "幕夏 MùXià"
+repository = "https://github.com/XiaTian-X/MuXia"
+series = "xia"
+name_source = "confirmed"
+
+[projects.yangxia]
+display_name = "养夏 YǎngXià"
+repository = "https://github.com/XiaTian-X/YangXia"
+series = "xia"
+name_source = "confirmed"
+
+[projects.yinxia]
+display_name = "印夏 YìnXià"
+repository = "https://github.com/XiaTian-X/YinXia"
+series = "xia"
+name_source = "confirmed"
+
+[projects.tongxia]
+display_name = "同夏 TóngXià"
+repository = "https://github.com/XiaTian-X/TongXia"
+series = "xia"
+name_source = "confirmed"
+
+[projects.mengxia]
+display_name = "梦夏 MèngXià"
+repository = "https://github.com/XiaTian-X/MengXia"
+series = "xia"
+name_source = "confirmed"
+
+[projects.yunxia]
+display_name = "允夏 YǔnXià"
+repository = "https://github.com/XiaTian-X/YunXia"
+series = "xia"
+name_source = "confirmed"

@@ -1,9 +1,18 @@
-# 根目录只跟踪项目入口、规范与 Skill 源码。
+# 根目录只跟踪项目入口、规范、项目登记、维护工具、发布副本与 Skill 源码。
 /*
 !/.gitignore
 !/README.md
 !/AGENTS.md
 !/docs/
+!/registry/
+/registry/*
+!/registry/README.md
+!/registry/projects.toml
+!/tools/
+/tools/*
+!/tools/*.py
+!/tools/README.md
+!/latest/
 !/skills/
 
 # 系统元数据、同步冲突和个人工具状态

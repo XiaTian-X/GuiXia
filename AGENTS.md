@@ -12,10 +12,11 @@
 
 | 任务 | 必读 |
 | --- | --- |
-| 命名或审查项目名称 | [项目命名](docs/project-naming.md) |
+| 命名、审查项目名称或更新登记 | [项目命名](docs/project-naming.md) · [登记与核对](registry/README.md#登记与核对) |
 | 编写或审查 README | [README 规范](docs/project-readme.md) |
 | 新增、修改或同步 Skill | [Skill 维护](docs/skill-maintenance.md) |
-| 在其他项目采用规夏 | [采用方法](docs/README.md#其他项目怎么采用) |
+| 在其他项目采用规夏 | [接入指南](docs/adoption.md) |
+| 检查仓库或准备规范发布 | [维护工具与发布步骤](tools/README.md) |
 | 维护规夏规范或跨 Agent 编写文档 | [项目规范与跨 Agent 文档约定](docs/project-standard.md) |
 
 ## 交付前

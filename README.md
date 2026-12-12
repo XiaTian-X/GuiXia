@@ -20,7 +20,7 @@
 
 | 要做什么 | 规范或模板 |
 | --- | --- |
-| 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) |
+| 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) · [项目登记](registry/README.md) |
 | 编写或审查 README | [README 规范](docs/project-readme.md) |
 | 评估改动、审查与验收 | [开发流程](docs/development-workflow.md) · [变更单模板](docs/templates/change-brief.md) |
 | 用不同 Agent 交接或审查文档 | [跨 Agent 文档约定](docs/project-standard.md) · [试跑与判定表](docs/validation/cross-agent-trial.md) |
@@ -44,6 +44,6 @@
 
 ## 在其他项目中采用
 
-先选定需要的规范并审查项目现状。确认采用后，在目标项目的 `AGENTS.md` 记录范围、固定的 Git 提交和实际可读路径。
+先选一项规范做只读审查。例如，只在编写或审查根目录 README 时读取对应规则。项目可以跟随已发布的规范，也可以固定在一个 Git 提交。发布清单为空时可用固定提交试用。
 
-[采用办法](docs/README.md#其他项目怎么采用) · [项目索引](docs/project-index.md)
+[接入示例](docs/adoption.md#只接入-readme-规范) · [最新发布规范](latest/) · [项目登记](registry/README.md) · [维护工具](tools/README.md)
