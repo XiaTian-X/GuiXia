@@ -58,6 +58,8 @@
 - 核对展示名时，按本次提交读取 `https://raw.githubusercontent.com/XiaTian-X/GuiXia/{source_commit}/registry/projects.toml` 的 `projects.muxia`，核对主仓库为 `https://github.com/XiaTian-X/MuXia`。对照标题和品牌图替代文本，列出具体差异。登记缺失或标为 `pending` 时，登记核对记为「待确认」。
 ```
 
+已采用项目命名规范的项目，编写或审查 GitHub About 时按本次版本读取 `docs/project-naming.md`。核对现有简介时，从目标仓库页面或 GitHub API 读取实际内容。仅审查 README 时无需读取 About。修改远端简介需另有授权。
+
 ## 验证接入
 
 在干净的项目副本用两个独立会话执行一次业务代码任务和一次 README 审查。依据工具日志核对前者跳过清单和正文，后者读取了指定版本并完成校验。再用缺失文件或错误摘要验证「待确认」分支。分别记录读取证据与审查质量，确认必须项、建议项和例外均被正确处理。
