@@ -22,7 +22,15 @@
 
 ## 在其他项目中采用
 
-先选一项规范，在项目已有的 `AGENTS.md` 中写明触发条件和读取入口。例如，审查或改动首页时才读取 README 规范，包括通过模板改变首页的情况。试用候选版时固定到已核对的 Git 提交。正式接入可[选择版本方式](docs/adoption.md#选择版本)，跟随已发布的规范或固定提交。
+**首次接入**　把下面的指令连同链接发给目标项目的 Agent。它会读取[首次接入模板](docs/templates/adoption-prompt.md)，按需核对正式规范。示例只接入 README 规范，可按需更换采用范围。
+
+```text
+请按以下模板为当前项目首次接入规夏。只采用 README 规范，跟随 1.x 正式版。
+遵守本仓约定，隔离试跑通过后只更新本仓 Agent 入口，不提交、不推送。
+https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/docs/templates/adoption-prompt.md
+```
+
+接入后，Agent 按项目入口中的触发条件读取规范。例如，修改首页或改变首页内容的生成模板时读取 README 规范，仅查启动命令时跳过。其他[版本方式](docs/adoption.md#选择版本)可按接入指南配置，试用候选版时固定到已核对的 Git 提交。
 
 主项目和配套仓库各自选择采用范围。核对名称时，先在[项目登记](registry/README.md)找到本仓，再按需查关联项目。例如，读者可以在 养夏 YǎngXià 了解系统用法，也可以直接在养夏计划模板中选取计划。
 

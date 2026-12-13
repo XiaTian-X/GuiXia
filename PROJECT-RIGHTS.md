@@ -31,8 +31,8 @@
 |---|---|---|
 | .gitignore | 2cb3c1756cd52f19d39828ccb792825dcccbaf08a1ade62d513c6ff9ef04ce82 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | AGENTS.md | 5ebe89b792d41334c73f0301a97e8fe65fb6c0dc4ab3810753fedc3a83d08e02 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| README.md | 420d94f7999d606ab7103a83086a0b815d429f988fff1c4db9afb29e2904b651 | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
-| docs/README.md | c327222d8a91f2c7b7663f7a40dd7bd30d2b239b142a80d478bf745cf8769536 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| README.md | 7b136f5d9bca702e46e65865a68f5f15f4d54929b63c5703418e2f404a9cfaf0 | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
+| docs/README.md | e6377b1dc0a9c35d1c9b6aa8b45b95153e6df6cdcccaa02c6642813b4b2fe495 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/adoption.md | 5f5f8c91d3376bd7cf88e846108ea45f4a63918930edd6ccd12d459e72ea4b7d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/development-workflow.md | 53b742bf01c3ac389104c65e3ea15303f4897d0b56330c52e65d5ffae90eae22 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/personal-attribution.md | f5f728f4959df34ca540c14340cee9a0970b9094cccb2fcdf4ed9bf1fb2419e6 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -42,6 +42,7 @@
 | docs/project-standard.md | 8b76847beda6f544e685e4e0526b7f493e43db32b466369d8a90dbd1b72f73ef | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-versioning.md | c387c5cd78bc3ecd71da6f7d18f286e9b9d2ad893d2c2374f007e0edbd0aa5e7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/skill-maintenance.md | 8303a119f17b4cf2a1a1688875cad0558a535bd5b6b87686092819ab4ccee76f | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/templates/adoption-prompt.md | 5137a21715169e85635a584aaf31c6c5b51d79cc64d9a6405efd08a122d6898f | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/templates/change-brief.md | bce68794c8b77bd0462deba5b75c48d04ea233da13827d7371e9e1215701de7b | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/cross-agent-trial.md | e5e0faa58d2a8e9e74c3ab690deca025d6820a6fcdc8a54722bcbf9cc35bc67b | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/document-maintenance.md | e13a2d8f15e3b19ba510c73fb0f39c7d05c77e95c19ef9f4b68b16d03898dece | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |

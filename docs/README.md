@@ -4,6 +4,7 @@
 
 | 我想做什么 | 从哪里开始 |
 | --- | --- |
+| 让 Agent 为当前项目首次接入规夏 | [首次接入模板](templates/adoption-prompt.md) · [一条指令接入](../README.md#在其他项目中采用) · [验证接入](adoption.md#验证接入) |
 | 维护规夏规范、跨 Agent 审查文档 | [项目规范与跨 Agent 文档约定](project-standard.md) · [审查判定](project-standard.md#文档维护与审查判定) |
 | 了解改动、审查、验证和交付怎么做 | [开发流程](development-workflow.md) |
 | 确定展示名、仓库名和程序标识，核对 GitHub 简介 | [项目命名](project-naming.md) · [兼容拼音](project-naming.md#兼容拼音) · [GitHub About](project-naming.md#github-about) |
