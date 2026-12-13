@@ -190,7 +190,7 @@ def index_text(projects: dict) -> str:
 
 按[项目命名规范](../docs/project-naming.md)和[登记规则](../docs/project-index.md)修改 [projects.toml](projects.toml)。主项目名称或地址变化时，按项目 ID 引用它的配套项可统一查到新值。本仓名称、发布版本和许可各自核对。
 
-在规夏仓库根目录使用 Python 3.11 或更高版本。修改登记后用 `python3 tools/check_registry.py --write` 重新生成本页，运行 `python3 tools/check_registry.py` 检查登记与索引是否一致。
+本页由工具整页生成。使用 Python 3.11 或更高版本，在规夏仓库根目录运行 `python3 tools/check_registry.py` 检查一致性。更新前按[维护步骤](../tools/README.md#更新登记索引)核对现有改动，确认后再运行 `python3 tools/check_registry.py --write`。
 
 运行 `python3 tools/check_registry.py --readme guixia README.md` 核对一级标题和可识别的品牌图替代文本。配套仓请使用自己的 ID。多图对应关系、章节适用性和跨仓说明按 [README 规范](../docs/project-readme.md#主项目与配套项目)复核。
 """
@@ -271,7 +271,7 @@ def check_readme(record: dict, path: Path, logo: dict | None = None) -> None:
 def main():
     parser = argparse.ArgumentParser(description="核对规夏项目登记和 README 名称")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--write", action="store_true", help="根据登记表重新生成索引")
+    mode.add_argument("--write", action="store_true", help="整页覆盖登记索引，使用前先核对现有改动")
     mode.add_argument("--readme", nargs=2, metavar=("项目ID", "路径"), help="只读核对项目 README")
     parser.add_argument("--source", help="使用指定完整 Git 提交中的登记，不读取工作区登记")
     args = parser.parse_args()
@@ -303,7 +303,7 @@ def main():
         actual = [line for line in actual.splitlines() if line.startswith("|")]
         content = [line for line in content.splitlines() if line.startswith("|")]
     if actual != content:
-        raise ValueError("项目索引与登记表不一致，请核对源版本或用 --write 重新生成工作区索引")
+        raise ValueError("项目索引与登记表不一致，请先核对来源和现有改动，参见 tools/README.md 的更新登记索引步骤")
     pending = sum(record["name_source"] == "pending" for record in projects.values())
     missing_url = sum("repository" not in record for record in projects.values())
     print(f"登记与索引一致，共 {len(projects)} 个项目，{pending} 个名称、{missing_url} 个公开入口待确认")

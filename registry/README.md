@@ -26,6 +26,6 @@
 
 按[项目命名规范](../docs/project-naming.md)和[登记规则](../docs/project-index.md)修改 [projects.toml](projects.toml)。主项目名称或地址变化时，按项目 ID 引用它的配套项可统一查到新值。本仓名称、发布版本和许可各自核对。
 
-在规夏仓库根目录使用 Python 3.11 或更高版本。修改登记后用 `python3 tools/check_registry.py --write` 重新生成本页，运行 `python3 tools/check_registry.py` 检查登记与索引是否一致。
+本页由工具整页生成。使用 Python 3.11 或更高版本，在规夏仓库根目录运行 `python3 tools/check_registry.py` 检查一致性。更新前按[维护步骤](../tools/README.md#更新登记索引)核对现有改动，确认后再运行 `python3 tools/check_registry.py --write`。
 
 运行 `python3 tools/check_registry.py --readme guixia README.md` 核对一级标题和可识别的品牌图替代文本。配套仓请使用自己的 ID。多图对应关系、章节适用性和跨仓说明按 [README 规范](../docs/project-readme.md#主项目与配套项目)复核。

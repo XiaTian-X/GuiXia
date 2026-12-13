@@ -11,7 +11,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from check_latest import check, load_sources
+from check_latest import MANIFEST, check, check_history, load_sources, parse_manifest, validate_metadata, version_key
 from repository import ROOT, read_file
 
 
@@ -57,14 +57,24 @@ def write_snapshot(changes: dict[str, bytes | None], previous: dict[str, str]) -
     print(result)
 
 
-def prepare(source: str, paths: list[str], write: bool, allow_remove: bool) -> None:
+def prepare(source: str, paths: list[str], write: bool, allow_remove: bool, version: str, released_at: str) -> None:
+    validate_metadata(version, released_at)
+    original = read_file(MANIFEST)
     check()
-    original = read_file("latest/manifest.json")
-    previous = json.loads(original)
+    previous = parse_manifest(original)
     old_files = previous["files"]
     contents = load_sources(source, paths)
     files = {name: hashlib.sha256(contents[name]).hexdigest() for name in sorted(contents)}
+    manifest = {"version": version, "released_at": released_at, "source_commit": source, "files": files}
+    print(f"版本：{previous['version'] or '尚未发布'} → {version}，发布日期：{released_at}")
     print(f"源提交：{previous['source_commit'] or '尚未发布'} → {source}")
+    if previous == manifest:
+        print("当前副本和清单已与所选版本一致")
+        return
+    if previous["files"]:
+        if version_key(version) <= version_key(previous["version"]) or released_at < previous["released_at"]:
+            raise ValueError("请递增版本且勿提前发布日期。同号只能重复生成相同的清单")
+    check_history(manifest, new_release=True)
 
     changes = {}
     for name, digest in files.items():
@@ -76,10 +86,6 @@ def prepare(source: str, paths: list[str], write: bool, allow_remove: bool) -> N
         print("撤下", name)
         changes[name] = None
 
-    manifest = {"source_commit": source, "files": files}
-    if previous == manifest:
-        print("当前副本和清单已与所选版本一致")
-        return
     if not write:
         print("预览结束。写入需加 --write" + (" --allow-remove" if removed else ""))
         return
@@ -93,6 +99,8 @@ def prepare(source: str, paths: list[str], write: bool, allow_remove: bool) -> N
 def main() -> None:
     parser = argparse.ArgumentParser(description="从已确认的 Git 提交生成 latest/，默认只预览")
     parser.add_argument("--source", required=True, help="完整的源提交哈希")
+    parser.add_argument("--version", required=True, help="规范正式版本 X.Y.Z")
+    parser.add_argument("--released-at", required=True, help="本次发布日期 YYYY-MM-DD（北京时间）")
     parser.add_argument("paths", nargs="+", help="本次发布的全部规范路径，含沿用的文件及依赖")
     parser.add_argument("--write", action="store_true", help="写入本地 latest/ 目录")
     parser.add_argument("--allow-remove", action="store_true", help="允许撤下未列入本次清单的旧规范")
@@ -102,7 +110,7 @@ def main() -> None:
             lock = ROOT / ".guixia-publish.lock"
             lock.mkdir()
             cleanup.callback(lock.rmdir)
-        prepare(args.source, args.paths, args.write, args.allow_remove)
+        prepare(args.source, args.paths, args.write, args.allow_remove, args.version, args.released_at)
 
 
 if __name__ == "__main__":

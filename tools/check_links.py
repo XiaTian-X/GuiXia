@@ -116,6 +116,7 @@ def check_skill_files(files: dict[str, bytes]) -> int:
 def public_files(staged: bool) -> dict[str, bytes]:
     extra = () if staged else ("--others", "--exclude-standard")
     names = git("ls-files", "-z", "--cached", *extra, "--", "README.md", "AGENTS.md",
+                "LICENSE.md", "PROJECT-RIGHTS.md", "THIRD-PARTY.md",
                 "docs/", "registry/", "tools/", "latest/", "skills/")
     files = {}
     for name in names.decode().split("\0"):

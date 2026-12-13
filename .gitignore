@@ -1,8 +1,11 @@
-# 根目录只跟踪项目入口、规范、项目登记、维护工具、发布副本与 Skill 源码。
+# 根目录只跟踪项目入口、公开许可声明、规范、项目登记、维护工具、发布副本与 Skill 源码。
 /*
 !/.gitignore
 !/README.md
 !/AGENTS.md
+!/LICENSE.md
+!/PROJECT-RIGHTS.md
+!/THIRD-PARTY.md
 !/docs/
 !/registry/
 /registry/*

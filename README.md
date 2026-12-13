@@ -6,7 +6,7 @@
 
 为项目维护者和 Agent 提供可按需采用的开发规范、文档模板与创作 Skills。
 
-<sub>公开试用</sub>
+[规范发布状态](latest/README.md) · [查看发布清单](latest/manifest.json)
 
 [快速开始](#快速开始) · [项目接入](#在其他项目中采用) · [规范索引](#规范索引) · [Skills](#skills) · [开发与维护](#开发与维护) · [许可与署名](#许可与署名)
 
@@ -14,7 +14,7 @@
 
 ## 快速开始
 
-**先做一次 README 审查。** 打开 [README 规范](docs/project-readme.md)，沿着目标项目的首页找到第一条可用路径。比如，第一次运行工具前需要安装依赖，就检查读者能否在运行命令之前看到安装步骤。
+**先做一次 README 审查。** 打开[当前源码中的 README 规范](docs/project-readme.md)，沿着目标项目的首页找到第一条可用路径。比如，第一次运行工具前需要安装依赖，就检查读者能否在运行命令之前看到安装步骤。
 
 也可以把规范和待审查的 README 一起交给 Agent，发送下面这段话。
 
@@ -22,17 +22,18 @@
 
 ## 在其他项目中采用
 
-先选一项规范，固定到已核对的 Git 提交试用。在项目的 `AGENTS.md` 中写明触发条件和读取入口。例如，审查或改动首页时才读取 README 规范，包括通过模板改变首页的情况。待[发布清单](latest/manifest.json)收录所需规范后，也可以跟随发布版。
+先选一项规范，在项目已有的 `AGENTS.md` 中写明触发条件和读取入口。例如，审查或改动首页时才读取 README 规范，包括通过模板改变首页的情况。试用候选版时固定到已核对的 Git 提交。正式接入可[选择版本方式](docs/adoption.md#选择版本)，跟随已发布的规范或固定提交。
 
 主项目和配套仓库各自选择采用范围。核对名称时，先在[项目登记](registry/README.md)找到本仓，再按需查关联项目。例如，读者可以在 养夏 YǎngXià 了解系统用法，也可以直接在养夏计划模板中选取计划。
 
-[接入示例](docs/adoption.md#只接入-readme-规范) · [主项目与配套项目](docs/project-readme.md#主项目与配套项目) · [最新发布规范](latest/)
+[接入示例](docs/adoption.md#只接入-readme-规范) · [受限仓库接入](docs/adoption.md#无法新增-agentsmd-时) · [主项目与配套项目](docs/project-readme.md#主项目与配套项目) · [最新发布规范](latest/)
 
 ## 规范索引
 
 | 要做什么 | 规范或模板 |
 | --- | --- |
 | 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) · [名称间距](docs/project-naming.md#项目名称前后的间距) · [登记规则](docs/project-index.md) |
+| 为项目、模板或实际成果选择版本号 | [版本号规范](docs/project-versioning.md) · [发布与审查](docs/project-versioning.md#发布与审查) |
 | 规范个人署名和前后空格 | [个人署名](docs/personal-attribution.md) · [历史原文与审查](docs/personal-attribution.md#历史原文与审查) |
 | 编写或审查 README | [信息展示顺序](docs/project-readme.md#信息展示顺序) · [维护方式与生成来源](docs/project-readme.md#维护方式与生成来源) · [交付前核对](docs/project-readme.md#交付前核对) |
 | 评估改动、审查与验收 | [开发流程](docs/development-workflow.md) · [变更单模板](docs/templates/change-brief.md) |
@@ -69,5 +70,8 @@ python3 tools/check_links.py
 
 ## 许可与署名
 
+夏 Xià 对[授权范围表](PROJECT-RIGHTS.md)中选定的原创部分采用[《允夏宽松许可证》`2026.12.12`](LICENSE.md)。接收者可在该范围内完整选用本版或同一协议的任一后续正式版。
+
 - **Design DNA**　该 Skill 随附 MIT 许可，版权署名为 `Copyright (c) 2026 the design-dna authors`。[许可原文](skills/design-dna/LICENSE)
 - **页首标识**　规夏图样署名为 夏 Xià，适用《允夏品牌标识展示许可证》`2026.11.30`。[图样来源](https://github.com/XiaTian-X/xia-logo/blob/6156595e5b722fb5307e733b2fd55d980b73316f/guixia/releases/r1/layouts/primary.svg) · [使用声明](https://github.com/XiaTian-X/xia-logo#使用声明) · [展示许可全文](https://github.com/XiaTian-X/xia-logo/blob/main/LICENSE.md)
+- **其他材料**　除 Design DNA 外，六个 Skill 的 `assets/icon.svg` 不在本次授权范围内。第三方材料和引文沿用各自的许可及署名要求。另见[第三方与保留声明](THIRD-PARTY.md)。

@@ -6,9 +6,11 @@
 | --- | --- |
 | 维护规夏规范、跨 Agent 审查文档 | [项目规范与跨 Agent 文档约定](project-standard.md) · [审查判定](project-standard.md#文档维护与审查判定) |
 | 了解改动、审查、验证和交付怎么做 | [开发流程](development-workflow.md) |
-| 确定展示名、仓库名和程序标识，核对 GitHub 简介 | [项目命名](project-naming.md) · [GitHub About](project-naming.md#github-about) |
+| 确定展示名、仓库名和程序标识，核对 GitHub 简介 | [项目命名](project-naming.md) · [兼容拼音](project-naming.md#兼容拼音) · [GitHub About](project-naming.md#github-about) |
+| 为项目、模板或实际成果编号 | [版本号规范](project-versioning.md) · [试读样例](validation/versioning.md#试读样例) |
 | 核对个人署名、正文间距或历史引文 | [个人署名](personal-attribution.md) |
 | 编写或审查 README，定位生成内容的修改来源 | [README 规范](project-readme.md) · [维护方式](project-readme.md#维护方式与生成来源) · [许可顺序](project-readme.md#许可提示与完整声明) |
+| 生成或更新首页 | [写入保护](project-readme.md#自动生成前的写入保护) · [多个工具协作](project-readme.md#多个工具协作) · [离线生成](adoption.md#离线生成与规范核对) |
 | 修改或复用规夏里的 Skills | [Skill 维护](skill-maintenance.md) |
 | 检查不同 Agent 是否读到并执行规夏 | [试跑样例与判定表](validation/cross-agent-trial.md) |
 | 复测生成协作、许可布局、署名和只读判定 | [文档审查验收案例](validation/document-review-cases.md) |
@@ -22,8 +24,8 @@
 
 ## 其他项目怎么采用
 
-先选任务和版本方式，核对真实入口，再把已确认的触发条件写入项目自身的开发约定。 [接入指南](adoption.md) · [README 接入示例](adoption.md#只接入-readme-规范)
+先选任务和版本方式，通常在目标项目已有的 `AGENTS.md` 写明触发条件和读取入口。 [接入指南](adoption.md) · [README 接入示例](adoption.md#只接入-readme-规范) · [受限仓库接入](adoption.md#无法新增-agentsmd-时)
 
 ## 发布最新规范
 
-编辑源在本目录，已发布副本保留在仓库根目录的 `latest/` 中。 [发布步骤与校验命令](../tools/README.md#准备规范发布)
+本目录存放编辑源。候选版从固定提交试读，正式版从[发布清单](../latest/manifest.json)取用。参见[发布步骤与校验命令](../tools/README.md#准备规范发布)和[首发演练](validation/release-readiness.md)。
