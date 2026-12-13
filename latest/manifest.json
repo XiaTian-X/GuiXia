@@ -1,6 +1,16 @@
 {
-  "version": null,
-  "released_at": null,
-  "source_commit": null,
-  "files": {}
+  "version": "1.0.0",
+  "released_at": "2026-12-13",
+  "source_commit": "b6ee9b60774fa1ef5a1d77d9e1c38ca5e7fd22fd",
+  "files": {
+    "docs/adoption.md": "5f5f8c91d3376bd7cf88e846108ea45f4a63918930edd6ccd12d459e72ea4b7d",
+    "docs/development-workflow.md": "53b742bf01c3ac389104c65e3ea15303f4897d0b56330c52e65d5ffae90eae22",
+    "docs/personal-attribution.md": "f5f728f4959df34ca540c14340cee9a0970b9094cccb2fcdf4ed9bf1fb2419e6",
+    "docs/project-naming.md": "46f4a9fc6b31605fdf5fcba5c5928e3cfd7263be745d50c2fde15ab5dc7324fa",
+    "docs/project-readme.md": "e3b609d93e1ed850eb27711d27075e7bee3f8674f77c91a01a4bfd7e569b8de7",
+    "docs/project-standard.md": "8b76847beda6f544e685e4e0526b7f493e43db32b466369d8a90dbd1b72f73ef",
+    "docs/project-versioning.md": "c387c5cd78bc3ecd71da6f7d18f286e9b9d2ad893d2c2374f007e0edbd0aa5e7",
+    "docs/skill-maintenance.md": "8303a119f17b4cf2a1a1688875cad0558a535bd5b6b87686092819ab4ccee76f",
+    "docs/templates/change-brief.md": "bce68794c8b77bd0462deba5b75c48d04ea233da13827d7371e9e1215701de7b"
+  }
 }

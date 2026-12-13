@@ -57,7 +57,16 @@
 | docs/validation/release-readiness.md | c84c768a3b40b324c2011aa75c94730c9a692c04073098d2db7cefb64c31b17a | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/versioning.md | f53685a054bd9a0a18e696336af2ea5f660e801ccb929bbb80ae112a88c61350 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | latest/README.md | 3827d0cbcef06c6f76668fd436de611f871f3db666be11e75fd8de0ab82b11da | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| latest/manifest.json | 8aa26ae01c7083b288551d910f30aef1666eb13aad4ecb91263acb514b21da42 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
+| latest/docs/adoption.md | 5f5f8c91d3376bd7cf88e846108ea45f4a63918930edd6ccd12d459e72ea4b7d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| latest/docs/development-workflow.md | 53b742bf01c3ac389104c65e3ea15303f4897d0b56330c52e65d5ffae90eae22 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| latest/docs/personal-attribution.md | f5f728f4959df34ca540c14340cee9a0970b9094cccb2fcdf4ed9bf1fb2419e6 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| latest/docs/project-naming.md | 46f4a9fc6b31605fdf5fcba5c5928e3cfd7263be745d50c2fde15ab5dc7324fa | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| latest/docs/project-readme.md | e3b609d93e1ed850eb27711d27075e7bee3f8674f77c91a01a4bfd7e569b8de7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| latest/docs/project-standard.md | 8b76847beda6f544e685e4e0526b7f493e43db32b466369d8a90dbd1b72f73ef | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| latest/docs/project-versioning.md | c387c5cd78bc3ecd71da6f7d18f286e9b9d2ad893d2c2374f007e0edbd0aa5e7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| latest/docs/skill-maintenance.md | 8303a119f17b4cf2a1a1688875cad0558a535bd5b6b87686092819ab4ccee76f | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| latest/docs/templates/change-brief.md | bce68794c8b77bd0462deba5b75c48d04ea233da13827d7371e9e1215701de7b | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| latest/manifest.json | 460d7f16c14de0be9f672a0386416197839868f601cc40000a592f7b71338765 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | registry/README.md | 7e1c43d2efc01f5a3ca1788421e5cfa907045d979f061354be8a9a95e968b895 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | registry/projects.toml | 6a2572beffb2b335ae6db9fc7261090ad5011e02cf62019953853723c562e830 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | skills/craft-audio-prompts/SKILL.md | 6ecf09ec80883a2548592c5ab786d2f158b0133bf0fac56bfe506f0ca7029cf7 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
