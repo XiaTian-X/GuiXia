@@ -30,7 +30,7 @@
 | 文件 | 内容 SHA-256 | 范围 |
 |---|---|---|
 | .gitignore | 2cb3c1756cd52f19d39828ccb792825dcccbaf08a1ade62d513c6ff9ef04ce82 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| AGENTS.md | e5e60836bf7331b8eba2ce436dc373fa1162077d887aad535018f318a87f51d0 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
+| AGENTS.md | 5ebe89b792d41334c73f0301a97e8fe65fb6c0dc4ab3810753fedc3a83d08e02 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | README.md | 420d94f7999d606ab7103a83086a0b815d429f988fff1c4db9afb29e2904b651 | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
 | docs/README.md | c327222d8a91f2c7b7663f7a40dd7bd30d2b239b142a80d478bf745cf8769536 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/adoption.md | 5f5f8c91d3376bd7cf88e846108ea45f4a63918930edd6ccd12d459e72ea4b7d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -55,6 +55,7 @@
 | docs/validation/readme-and-relations.md | 50312eec1aa70dbc86dc41945a683fc6cf6c56a6452ffedc6f434871a154a534 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/registry-and-release.md | a9204533808831ba081a076a79e9be14476a6b2159dde3be90cac7c12ee2faa7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/release-readiness.md | c84c768a3b40b324c2011aa75c94730c9a692c04073098d2db7cefb64c31b17a | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/self-adoption.md | 93adf3c5a9cb4344345dd5ee0da24f2f6ec331320eff7cb6b75af2450104cad2 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/versioning.md | f53685a054bd9a0a18e696336af2ea5f660e801ccb929bbb80ae112a88c61350 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | latest/README.md | 3827d0cbcef06c6f76668fd436de611f871f3db666be11e75fd8de0ab82b11da | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | latest/docs/adoption.md | 5f5f8c91d3376bd7cf88e846108ea45f4a63918930edd6ccd12d459e72ea4b7d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
