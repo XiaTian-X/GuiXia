@@ -47,13 +47,15 @@ repository = "https://github.com/XiaTian-X/YunXia"
 series = "xia"
 name_source = "confirmed"
 
-# 按配套仓自己的标题登记。养夏计划模板的公开地址待确认。
+# 按配套仓自己的标题登记。
 [projects.yangxia-templates]
 role = "template"
 display_name = "养夏计划模板"
+repository = "https://github.com/XiaTian-X/YangXia-templates"
 name_source = "readme"
 related_project = "yangxia"
 relationship = "companion"
+logo_project = "yangxia"
 
 [projects.xia-logo]
 role = "instance"

@@ -18,7 +18,7 @@
 
 | 项目 ID | 本仓展示名 | 名称依据 | 角色 | 关系与目标 | 本仓入口 |
 | --- | --- | --- | --- | --- | --- |
-| `yangxia-templates` | 养夏计划模板 | README 一级标题 | 模板 | 配套于 [养夏 YǎngXià](https://github.com/XiaTian-X/YangXia) | 公开入口待确认 |
+| `yangxia-templates` | 养夏计划模板 | README 一级标题 | 模板 | 配套于 [养夏 YǎngXià](https://github.com/XiaTian-X/YangXia) | [YangXia-templates](https://github.com/XiaTian-X/YangXia-templates) |
 | `xia-logo` | 夏 Xià · Logo 设计仓库 | README 一级标题 | 实际项目 | 管理工具为 [印夏 YìnXià](https://github.com/XiaTian-X/YinXia) | [xia-logo](https://github.com/XiaTian-X/xia-logo) |
 | `yunxia-agreements` | 允夏系列协议 YǔnXià Agreements | README 一级标题 | 内容 | 配套于 [允夏 YǔnXià](https://github.com/XiaTian-X/YunXia) | [YunXia-Agreements](https://github.com/XiaTian-X/YunXia-Agreements) |
 

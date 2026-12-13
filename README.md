@@ -32,7 +32,7 @@ https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/docs/templates/adoption-
 
 接入后，Agent 按项目入口中的触发条件读取规范。例如，修改首页或改变首页内容的生成模板时读取 README 规范，仅查启动命令时跳过。其他[版本方式](docs/adoption.md#选择版本)可按接入指南配置，试用候选版时固定到已核对的 Git 提交。
 
-主项目和配套仓库各自选择采用范围。核对名称时，先在[项目登记](registry/README.md)找到本仓，再按需查关联项目。例如，读者可以在 养夏 YǎngXià 了解系统用法，也可以直接在养夏计划模板中选取计划。
+主项目和配套仓库各自选择采用范围。核对名称时，先在[项目登记](registry/README.md)找到本仓，再按需查关联项目。例如，读者可以在 [养夏 YǎngXià](https://github.com/XiaTian-X/YangXia) 了解系统用法，也可以直接在[养夏计划模板](https://github.com/XiaTian-X/YangXia-templates)中选取计划。
 
 [接入示例](docs/adoption.md#只接入-readme-规范) · [受限仓库接入](docs/adoption.md#无法新增-agentsmd-时) · [主项目与配套项目](docs/project-readme.md#主项目与配套项目) · [最新发布规范](latest/)
 
@@ -81,5 +81,5 @@ python3 tools/check_links.py
 夏 Xià 对[授权范围表](PROJECT-RIGHTS.md)中选定的原创部分采用[《允夏宽松许可证》`2026.12.12`](LICENSE.md)。接收者可在该范围内完整选用本版或同一协议的任一后续正式版。
 
 - **Design DNA**　该 Skill 随附 MIT 许可，版权署名为 `Copyright (c) 2026 the design-dna authors`。[许可原文](skills/design-dna/LICENSE)
-- **页首标识**　规夏图样署名为 夏 Xià，适用《允夏品牌标识展示许可证》`2026.11.30`。[图样来源](https://github.com/XiaTian-X/xia-logo/blob/6156595e5b722fb5307e733b2fd55d980b73316f/guixia/releases/r1/layouts/primary.svg) · [使用声明](https://github.com/XiaTian-X/xia-logo#使用声明) · [展示许可全文](https://github.com/XiaTian-X/xia-logo/blob/main/LICENSE.md)
+- **页首标识**　[规夏 r1 图样](https://github.com/XiaTian-X/xia-logo/blob/6156595e5b722fb5307e733b2fd55d980b73316f/guixia/releases/r1/layouts/primary.svg)署名为 夏 Xià，适用[《允夏品牌标识展示许可证》`2026.12.12`](https://github.com/XiaTian-X/xia-logo/blob/bf4b947a81aa528db1d85ff9a469ea1c0b824e30/LICENSE.md)。根据[使用声明](https://github.com/XiaTian-X/xia-logo/blob/bf4b947a81aa528db1d85ff9a469ea1c0b824e30/README.md#使用声明)，接收者可在图样授权范围内完整选用本版或同一协议的任一后续正式版。
 - **其他材料**　除 Design DNA 外，六个 Skill 的 `assets/icon.svg` 不在本次授权范围内。第三方材料和引文沿用各自的许可及署名要求。另见[第三方与保留声明](THIRD-PARTY.md)。

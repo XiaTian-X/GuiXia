@@ -31,7 +31,7 @@
 |---|---|---|
 | .gitignore | 2cb3c1756cd52f19d39828ccb792825dcccbaf08a1ade62d513c6ff9ef04ce82 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | AGENTS.md | 5ebe89b792d41334c73f0301a97e8fe65fb6c0dc4ab3810753fedc3a83d08e02 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| README.md | 7b136f5d9bca702e46e65865a68f5f15f4d54929b63c5703418e2f404a9cfaf0 | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
+| README.md | e18579b6cf9d16306f781186f5acafda221ef9f633b139b86a665f25a8546a6b | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
 | docs/README.md | e6377b1dc0a9c35d1c9b6aa8b45b95153e6df6cdcccaa02c6642813b4b2fe495 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/adoption.md | 5f5f8c91d3376bd7cf88e846108ea45f4a63918930edd6ccd12d459e72ea4b7d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/development-workflow.md | 53b742bf01c3ac389104c65e3ea15303f4897d0b56330c52e65d5ffae90eae22 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -69,8 +69,8 @@
 | latest/docs/skill-maintenance.md | 8303a119f17b4cf2a1a1688875cad0558a535bd5b6b87686092819ab4ccee76f | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | latest/docs/templates/change-brief.md | bce68794c8b77bd0462deba5b75c48d04ea233da13827d7371e9e1215701de7b | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | latest/manifest.json | 460d7f16c14de0be9f672a0386416197839868f601cc40000a592f7b71338765 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| registry/README.md | 7e1c43d2efc01f5a3ca1788421e5cfa907045d979f061354be8a9a95e968b895 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| registry/projects.toml | 6a2572beffb2b335ae6db9fc7261090ad5011e02cf62019953853723c562e830 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| registry/README.md | d9bb84279075b5ab5ea93608e388d4030d6e5b12e0b685f54c69ea95767ca57d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| registry/projects.toml | aa85a048cbd75c8fe23dd46186900629d74d889ff693284f0a3e341ac5af9f83 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | skills/craft-audio-prompts/SKILL.md | 6ecf09ec80883a2548592c5ab786d2f158b0133bf0fac56bfe506f0ca7029cf7 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/agents/openai.yaml | 0496cc46205b5f3d0532cd20dbe99f6280db434ec831fbd0a6fd55b18f872b48 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/assets/icon.svg | d80a4c3e0fd2efa7af88433a53b25a92c78a644175c6669dd78fee50fb53acf6 | 排除于本次授权 |
