@@ -38,6 +38,8 @@ https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/docs/templates/adoption-
 
 ## 规范索引
 
+下表链接指向编辑源，可能包含尚未发布的修订。采用正式规范时，请按[发布清单](latest/manifest.json)核对版本和文件。
+
 | 要做什么 | 规范或模板 |
 | --- | --- |
 | 确定项目展示名和机器标识 | [项目命名](docs/project-naming.md) · [名称间距](docs/project-naming.md#项目名称前后的间距) · [登记规则](docs/project-index.md) |
@@ -45,6 +47,8 @@ https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/docs/templates/adoption-
 | 规范个人署名和前后空格 | [个人署名](docs/personal-attribution.md) · [历史原文与审查](docs/personal-attribution.md#历史原文与审查) |
 | 编写或审查 README | [信息展示顺序](docs/project-readme.md#信息展示顺序) · [维护方式与生成来源](docs/project-readme.md#维护方式与生成来源) · [交付前核对](docs/project-readme.md#交付前核对) |
 | 评估改动、审查与验收 | [开发流程](docs/development-workflow.md) · [变更单模板](docs/templates/change-brief.md) |
+| 分工、交接与整合 | [Agent 协作与交接](docs/agent-collaboration.md)（工作稿） |
+| 审查提交范围、推送与远端核验 | [Git 提交与推送](docs/git-workflow.md)（工作稿） |
 | 用不同 Agent 交接或审查文档 | [跨 Agent 文档约定](docs/project-standard.md) · [审查判定](docs/project-standard.md#文档维护与审查判定) · [试跑与判定表](docs/validation/cross-agent-trial.md) |
 | 开发或维护 Skill | [Skill 维护](docs/skill-maintenance.md) |
 
@@ -66,12 +70,13 @@ https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/docs/templates/adoption-
 
 ## 开发与维护
 
-维护规夏时，先按 [Agent 开发入口](AGENTS.md) 选择任务。使用 Git 和 Python 3.11 或更高版本，在仓库根目录运行以下命令，核对登记表、规夏首页名称和仓库内部链接。
+维护规夏时，先按 [Agent 开发入口](AGENTS.md) 选择任务。使用 Git 和 Python 3.11 或更高版本，在仓库根目录按需核对登记表、首页名称、内部链接、Skill 入口和变更单结构。
 
 ```sh
 python3 tools/check_registry.py
 python3 tools/check_registry.py --readme guixia README.md
 python3 tools/check_links.py
+python3 tools/check_briefs.py
 ```
 
 [维护工具与发布步骤](tools/README.md) · [按需读取试跑记录](docs/validation/muxia-readme.md)

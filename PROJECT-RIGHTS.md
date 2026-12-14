@@ -13,7 +13,7 @@
 - 交付范围：规夏 GuīXià 仓库中的规范、模板、源码、项目登记和 Skills，按下表所列文件及内容版本交付。
 - 接收者：通过 GitHub 获取本仓库材料的公众
 
-采用日期：2026-12-13
+采用日期：2026-12-14
 
 - 版本策略：明示跟随后续版本
 - 基准版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
@@ -30,21 +30,26 @@
 | 文件 | 内容 SHA-256 | 范围 |
 |---|---|---|
 | .gitignore | 2cb3c1756cd52f19d39828ccb792825dcccbaf08a1ade62d513c6ff9ef04ce82 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| AGENTS.md | 5ebe89b792d41334c73f0301a97e8fe65fb6c0dc4ab3810753fedc3a83d08e02 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| README.md | e18579b6cf9d16306f781186f5acafda221ef9f633b139b86a665f25a8546a6b | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
-| docs/README.md | e6377b1dc0a9c35d1c9b6aa8b45b95153e6df6cdcccaa02c6642813b4b2fe495 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| AGENTS.md | dec93de306a4fed7fc34d573177302a95c73b5b42bb9b2e45d1080a3afd5e86c | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
+| README.md | dcc174d4252adf94d563355780efd4811090e5c2bce5465eda6d409d816a8d1d | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
+| docs/README.md | 8a1b030f514132e258842512d0847e579994d41bced254bfad63f0ef6478dd83 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/adoption.md | 5f5f8c91d3376bd7cf88e846108ea45f4a63918930edd6ccd12d459e72ea4b7d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/development-workflow.md | 53b742bf01c3ac389104c65e3ea15303f4897d0b56330c52e65d5ffae90eae22 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/agent-collaboration.md | 1f287af7c2b0c72ee61a95153164183956735aa0f2cc07c8734cd07c5b137a55 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/development-workflow.md | 290d4033b84ac09d0b314c4f91479283b972ef3b411f2092b30488bf8fb543fa | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/git-workflow.md | 659277a6cb3904b2950e83dbb378b57be17bf3931562c02e4d89e89e1c0ebe00 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/personal-attribution.md | f5f728f4959df34ca540c14340cee9a0970b9094cccb2fcdf4ed9bf1fb2419e6 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-index.md | 5298abe1e08796d1a19b58fa7c98b0f748f4cd67433afa945d1d3fdbf85df5d8 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-naming.md | 46f4a9fc6b31605fdf5fcba5c5928e3cfd7263be745d50c2fde15ab5dc7324fa | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-readme.md | e3b609d93e1ed850eb27711d27075e7bee3f8674f77c91a01a4bfd7e569b8de7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-standard.md | 8b76847beda6f544e685e4e0526b7f493e43db32b466369d8a90dbd1b72f73ef | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-versioning.md | c387c5cd78bc3ecd71da6f7d18f286e9b9d2ad893d2c2374f007e0edbd0aa5e7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/skill-maintenance.md | 8303a119f17b4cf2a1a1688875cad0558a535bd5b6b87686092819ab4ccee76f | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/skill-maintenance.md | dd97598b2310cbec279fba2d5f8228004aaf37acbf43a65638de50832f675c81 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/templates/adoption-prompt.md | 5137a21715169e85635a584aaf31c6c5b51d79cc64d9a6405efd08a122d6898f | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/templates/change-brief.md | bce68794c8b77bd0462deba5b75c48d04ea233da13827d7371e9e1215701de7b | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/validation/cross-agent-trial.md | e5e0faa58d2a8e9e74c3ab690deca025d6820a6fcdc8a54722bcbf9cc35bc67b | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/templates/change-brief.md | df2b7bb9706d589fd4d6e7f25f3860cd11cf14bcaf666f01e8dd9f4304e166aa | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/agent-git-cases.md | 92498fd88fe14133f95932ba16a82871784292c2db62f1b23055ca326e37e119 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/agent-git.md | 39ba09760868e74590e53d9cd68b79c823f20ee5027fd72cfb2e4b5e30367499 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/cross-agent-trial.md | c50741161eb178c6535a0a191c9e1e5136200ba505d7944151f8db32c05cb46c | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/development-workflow.md | 2f2ccda3c71c2fa001e19441735839079a659ac4184f3eed56b94d63f21a03ab | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/document-maintenance.md | e13a2d8f15e3b19ba510c73fb0f39c7d05c77e95c19ef9f4b68b16d03898dece | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/document-review-cases.md | 8ee5c19a744ce293f3e1852bed2051eed34da474c6351dc275577ac9de5816e1 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/document-review.md | fde5b2f448c3d248a1d614ad6ab322105e7b03204615997f3a88f317fa7135ad | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -57,6 +62,8 @@
 | docs/validation/registry-and-release.md | a9204533808831ba081a076a79e9be14476a6b2159dde3be90cac7c12ee2faa7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/release-readiness.md | c84c768a3b40b324c2011aa75c94730c9a692c04073098d2db7cefb64c31b17a | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/self-adoption.md | 93adf3c5a9cb4344345dd5ee0da24f2f6ec331320eff7cb6b75af2450104cad2 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/skill-cases.md | 712e2de93cc7772348083e8b34d86389617ec3a6ce8392542e083c38ae1cb279 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/skill-maintenance.md | 5db6f47cab212f97393aa7e4fc1d37ff968de38a55d79646f1ae36a37489803b | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/versioning.md | f53685a054bd9a0a18e696336af2ea5f660e801ccb929bbb80ae112a88c61350 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | latest/README.md | 3827d0cbcef06c6f76668fd436de611f871f3db666be11e75fd8de0ab82b11da | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | latest/docs/adoption.md | 5f5f8c91d3376bd7cf88e846108ea45f4a63918930edd6ccd12d459e72ea4b7d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -71,7 +78,7 @@
 | latest/manifest.json | 460d7f16c14de0be9f672a0386416197839868f601cc40000a592f7b71338765 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | registry/README.md | d9bb84279075b5ab5ea93608e388d4030d6e5b12e0b685f54c69ea95767ca57d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | registry/projects.toml | aa85a048cbd75c8fe23dd46186900629d74d889ff693284f0a3e341ac5af9f83 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| skills/craft-audio-prompts/SKILL.md | 6ecf09ec80883a2548592c5ab786d2f158b0133bf0fac56bfe506f0ca7029cf7 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-audio-prompts/SKILL.md | 33cfa2a556519ef82d011b24abce5f2a42c57d977792ee83bba7b8e5e59a0112 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/agents/openai.yaml | 0496cc46205b5f3d0532cd20dbe99f6280db434ec831fbd0a6fd55b18f872b48 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/assets/icon.svg | d80a4c3e0fd2efa7af88433a53b25a92c78a644175c6669dd78fee50fb53acf6 | 排除于本次授权 |
 | skills/craft-audio-prompts/references/intake-and-flow.md | a74bc4f38f0baea8440b2eded802615e9d502c935e0073f04576599a42010e8f | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
@@ -82,7 +89,7 @@
 | skills/craft-audio-prompts/references/script-and-sound.md | 71933db1dfdf3529606f9babcd1d0258cfbc37a253c6258d7076b86a5103a278 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/references/seed-audio-and-mimo.md | 5a3cbc4a1a7f699ad44b873f2412f04b10d5a382059018fbe3642b320d4088de | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/references/voice-and-performance.md | 2f9b65f8254444a175c0ebb1744f490302b3b03eb15274102d908d6b4a9b4aaf | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-image-prompts/SKILL.md | f9f218db575115f053950771f2626c1612a661e135bbe4ca36cd85970803ac19 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-image-prompts/SKILL.md | 46993ff16def8dd187d482d6f1542df238313d4d5fad18dc53fa0949e6ea31e4 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-image-prompts/agents/openai.yaml | 1ecc63369da76ecdcaa03af2799a2b728aa196b6483fff2fb0305fd8d1e139f1 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-image-prompts/assets/icon.svg | 49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee | 排除于本次授权 |
 | skills/craft-image-prompts/references/brand-game.md | f49f5a59c4acd07fe114656382be3272d6d85534da5a3075f6ece0372cda3b64 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
@@ -108,8 +115,8 @@
 | skills/craft-image-prompts/references/visual-briefs.md | bc9cda350249a7aa700e1e9af2e94a074e3f93fb72b3949c4f1364f794246459 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-image-prompts/scripts/check_mask_preservation.py | b3458b8ab830e598eb2e03eabfe4e981a8866a37447ec456bbeb82a40d1a32ab | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-image-prompts/scripts/inspect_image_asset.py | 33fdd687bb40f3b749b97f656b9dc0e01d1dc0528817b61944f7da251491a0c1 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-music-prompts/SKILL.md | 181b2cb0924374f4f2bcab9e87f8d174f33077a1039171a04c5aff3a7baace43 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-music-prompts/agents/openai.yaml | 5dd58dcd2d4bce6b5ade586d38c3511b9692e4048edda843fb3fc66fdc7e899f | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-music-prompts/SKILL.md | 8aef9d5369026f36f8a299edfd1f669c672eaae2540443163a4d5c1af071eea8 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-music-prompts/agents/openai.yaml | 6f67b1dcb3baa7fa097b4352006203d9234aa949cbfcf39c440b13600efa0d57 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-music-prompts/assets/icon.svg | 49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee | 排除于本次授权 |
 | skills/craft-music-prompts/references/conversation-and-output.md | 24f0a7cbaad5f69d787feb99d0dab03deb29c84f473efd146f600f24feaa2108 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-music-prompts/references/examples.md | 151479b9d478f17ad7631a31def698103a598c58bc445d7d748d9b387355e063 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
@@ -118,7 +125,7 @@
 | skills/craft-music-prompts/references/reference-tracks.md | a605169e6557eb520690c7c75de42d0a77f7ddcb5c4f4b2ddbe8f3fba55ee2e9 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-music-prompts/references/scenes.md | aa20535d9a528ba0956216e276c257a5ea6b7b2a7b718a6f343a0412671b5d8a | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-music-prompts/references/sources-and-public-skills.md | 47edaef0c120a709c8e43391528d094ba51cbeb668693c12b0212d87707002f7 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-platform-copy/SKILL.md | c956ea66410310daaa9781f81582522713f9def1ea677b2619d590203da59e86 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-platform-copy/SKILL.md | c3dc025045b0ab53f9822e74ff33a2b6df1c692a39db8614496532df4b21981a | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-platform-copy/agents/openai.yaml | 0535e90b2eb681aa397a4ec8f34835d8cf675f3fe62892bff2681b65197ed103 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-platform-copy/assets/icon.svg | 49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee | 排除于本次授权 |
 | skills/craft-platform-copy/references/platform-ai-rules.md | 9568069d70acaa9f608be72ac4967a0cd7e1362d6811f5e2c81ad4cf6966287d | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
@@ -126,7 +133,7 @@
 | skills/craft-platform-copy/references/review-protocol.md | 9130742983d9eba2cd3de6cf118c1099804b13296e10e09923c4dadb242ea66a | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-platform-copy/references/source-register.md | 2fe9a7b9d991c0e9bc43e13b0e6570034099f830885790d78fe456b80bb97844 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-platform-copy/references/writing-playbook.md | ed394753504e997bb8225540a188c5c329687db1050b2d53a931fc98b1b81c87 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-video-prompts/SKILL.md | 3b0a54e624059de76d7e3f83a1b02ef852f6178d62ef77668cec85b658c2efc1 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-video-prompts/SKILL.md | 1ddb040795315a38db08f7a1d1e69802e98c85a618a67ab34c3fdf1746e7dbea | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-video-prompts/agents/openai.yaml | 745ebc818070eb61e2435a2c2d37ace024254b6821c12d0c67dc722a43b56d63 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-video-prompts/assets/icon.svg | 49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee | 排除于本次授权 |
 | skills/craft-video-prompts/references/continuity-and-handoffs.md | c641c6d38c8af5089b14a5e34a6bc170b0eb84afd67861b307e2d4cd7c190320 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
@@ -161,7 +168,7 @@
 | skills/design-dna/scripts/package.json | f3474891d9fd3a755f9f8a818c129504b8abd78c33c11c56e58750ada908f458 | 保留原许可 |
 | skills/design-dna/scripts/test/color-measurement.test.mjs | 5f4e0d5f2664fc53dd0f3c7d86ec73afe326a0b494692e742dcc7876c402c9b9 | 保留原许可 |
 | skills/design-dna/scripts/verify.mjs | b833fb71f5f0ee535b6a58f70aad71a34880c219d89997e49b7ac84d99b94f3b | 保留原许可 |
-| skills/manage-media-operations/SKILL.md | 21984caed62f51565333808ab5d0f142da4001e14400c517d44ad757e4e48a7c | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/manage-media-operations/SKILL.md | acb59837e2d9d631696e11333a99524eb12a12dd493b61bff85e03cfa3628d00 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/manage-media-operations/agents/openai.yaml | 8c0a0d6035ff9f4f080473e9b1ac261481de41c5f917bb4bf6a060c0dacf5b90 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/manage-media-operations/assets/icon.svg | 51a6923974188748638a424aa59b42b6afad2d910f910a1d43bb13ee10f3ce26 | 排除于本次授权 |
 | skills/manage-media-operations/references/baseline-index.md | 79bd2c08f779e9906fc6a5975c42b9ac70255ae73a2c7b856b3821cb7e0fef0a | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
@@ -170,13 +177,15 @@
 | skills/manage-media-operations/references/publication-and-scheduling.md | 863f7298d56ae184a8e185c08ed0fc531b00f7b2297b2bdc0c483af8f08096c2 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/manage-media-operations/references/records-and-evidence.md | f67cffb714e61f124fc0d6402809b7bad33a98088a5cd959e5ea66b32f8bc771 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/manage-media-operations/references/writing-collaboration.md | b1edf7180d9af7f1fdb1f8ae20d3daedc737414095c7151756e92d5ae9a601df | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| tools/README.md | c3493a701ec769f2a71d05ae15f4e09f5279ae4e9fe7596eb782af901867c892 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
+| tools/README.md | 6cdc6a9081825c354b5df0769ca6a276d01f9b1fd8b7c04dd6c775e73280c8fa | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
+| tools/check_briefs.py | 4ebd847e5b7025663d0c59c07081b44f82088e179e6c88e93e3ff0284ee069cb | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_delivery.py | f9914fe8423c62864a987e0b5025e3f1a8022e9926da238e4589f036c1e502c6 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_latest.py | 0a855384d64b24120652cf54e1c8bcc1cdbaf07f106a6e6a509c51e2746bd1a7 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| tools/check_links.py | e336ae75231a0b9eefc1692f04d58700840b2ae2a216dc5bc236c1437bf8d07d | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
+| tools/check_links.py | beca4635e5eafc1373a4686f9b94c8b205831611319133430603c2e2b2373bc0 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_registry.py | e2541f82b80708ca5317ac29cbadd88e478966a53799508573d0b02abc3884b6 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/publish.py | 3b84a37140e334043b2aa937acf141274ef453a0ef0b318d2ab4bbd68f1891df | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/repository.py | 4b26d04c4e3b542b8fb5aeb2eee00bc81dc1e9c7501126c16bd7dd7b6845de12 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
+| tools/test_maintenance.py | 4b5688644542c56492ccca03fbadf256a479ae786a37977c5461835fda7acf41 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/test_publish.py | 0d9ece52b06e2970aac2dc47df313bf3202177f79595a47f1502a05739ba3d74 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/test_registry.py | 73611aaa85f1ffdd15411dffb30f3de9f24b2adc16bf05452e638589838cac9d | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 

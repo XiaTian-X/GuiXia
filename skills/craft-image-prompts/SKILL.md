@@ -1,6 +1,6 @@
 ---
 name: craft-image-prompts
-description: 帮助没有绘画或摄影知识的用户，用日常语言构思、编写、修订和迁移生图提示词。适配 GPT Image、Grok Imagine、Midjourney、Gemini/Nano Banana、FLUX、Firefly、Recraft、Ideogram、Stability/Stable Diffusion、即梦/Seedream、通义千问/万相和混元等，按实际模型、版本及网页/App/API/本地入口区分写法。覆盖海报封面、人物、分镜绘本、商品、建筑场景、信息图界面、标志、精灵图、纹理、贴纸、短动图，以及参考分析、局部编辑、文字翻译、成套规划和多图整合。创作前从上下文确认用途与动静，缺哪项问哪项；平台未指定不额外强制问诊。仅审图、校字、检索、产品参数问答或技能审查不触发创作。
+description: 构思、编写、修改或迁移生图提示词，处理参考图、局部编辑、图中文字、系列图与短动图。视频的静态首帧、封面和动作帧表也适用。需要视频模型生成镜头时用视频提示词。仅审图或校字时只检查。
 ---
 
 # 图片提示词搭档

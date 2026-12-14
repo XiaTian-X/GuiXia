@@ -8,13 +8,30 @@
 python3 tools/check_registry.py
 python3 tools/check_registry.py --readme guixia README.md
 python3 tools/check_links.py
+python3 tools/check_briefs.py
 python3 tools/check_latest.py
 ```
 
 - 登记工具默认核对工作区的[项目数据和生成索引](../registry/README.md)，检查角色、关系和目标 ID。修改登记后按[更新登记索引](#更新登记索引)操作。回查历史时加 `--source` 和完整提交哈希，按该提交的登记核对表格内容，允许不同版本的索引说明文字有差异。
 - 核对外部 README 时传入本仓 ID 和文件路径。配套仓的一级标题按本仓名称检查，显式登记共用标识时另查关联项目的名称。工具只读目标文件，用 NFC 比较页首标题和可识别的品牌图名称，保留空白差异。正文中的多品牌清单、生成来源、信息顺序和许可范围仍按 [README 规范](../docs/project-readme.md)复核。修改名称比较逻辑后可运行 `python3 -B tools/test_registry.py`。
-- 链接工具检查公开目录中的相对链接和标题锚点，覆盖仓库使用的行内链接、引用定义和常见 HTML 链接。另核对各 Skill 主入口的名称、包内链接、图标及文档中写明的 Python 和 MJS 脚本路径。外部网址和具体业务事实由维护者核实。
+- 链接工具检查公开目录中的相对链接和标题锚点，覆盖仓库使用的行内链接、引用定义和常见 HTML 链接。外部网址和具体业务事实由维护者核实。
+- 改动 Skill 或变更单时，按下节核对对应结果。链接和变更单工具默认检查工作区，含未忽略的新文件。加 `--staged` 时只读暂存区。
 - 发布工具默认检查工作区。初始的空清单表示尚无发布，命令会明确报告这一状态。正式发布校验加 `--release`，空清单会失败。运行 `python3 -B tools/test_publish.py` 可在无远端的临时仓库复测发布和回退。
+
+## Skill 与变更单检查
+
+**Skill 入口**　`check_links.py` 核对各公开包的名称、非空描述与正文、默认提示引用、图标和文档中的脚本路径。包内 `references/` 下的 Markdown 应能从主入口沿仓内链接到达，允许经其他专题转入。行内代码中明确写出的 `references/文件名.md` 也核对文件存在。检查针对本仓写法，支持单行及块式描述，不代替完整 YAML 解析或客户端试跑。
+
+**变更单**　`check_briefs.py` 核对[模板](../docs/templates/change-brief.md)和 `docs/validation/` 中一级标题含「变更单」或有「现状与目标」二级标题的记录。按本仓模板检查列表字段、验收节第一张表的四列、级别、状态和后续说明。高风险补充段存在时查五个字段。已知高风险的单份输入可强制要求该段。工具不自行分档，不判断证据是否充分，也不把结构正确当作验收通过。
+
+```sh
+python3 -B tools/check_links.py --skill-catalog
+python3 -B tools/check_briefs.py --stdin < docs/validation/agent-git.md
+python3 -B tools/check_briefs.py --stdin --high-risk < docs/validation/release-readiness.md
+python3 -B -m unittest discover -s tools -p 'test_*.py'
+```
+
+首条命令仅按 ID 排序输出名称和描述，可用作[对照案例](../docs/validation/skill-cases.md)的选择输入。对照时在两个隔离目录放入各自版本的选项，正文试读再放入对应公开包。不给待测会话判定表或上次输出。上述工具都不调用模型。
 
 ## 更新登记索引
 
