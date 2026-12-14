@@ -9,18 +9,18 @@
 | 了解改动、审查、验证和交付怎么做 | [开发流程](development-workflow.md) |
 | 安排并行工作、接手任务或整合结果 | [Agent 协作与交接](agent-collaboration.md) |
 | 核查待提交内容、推送范围与实际结果 | [Git 提交与推送](git-workflow.md) |
-| 验证协作与 Git 交付判断 | [隔离案例](validation/agent-git-cases.md) · [对照记录](validation/agent-git.md) |
+| 验证协作与 Git 交付判断 | [隔离案例](validation/agent-git-cases.md) |
 | 确定展示名、仓库名和程序标识，核对 GitHub 简介 | [项目命名](project-naming.md) · [兼容拼音](project-naming.md#兼容拼音) · [GitHub About](project-naming.md#github-about) |
-| 为项目、模板或实际成果编号 | [版本号规范](project-versioning.md) · [试读样例](validation/versioning.md#试读样例) · [规范兼容性复核](validation/standards-compatibility.md) |
+| 为项目、模板或实际成果编号 | [版本号规范](project-versioning.md) · [试读样例](validation/versioning.md#试读样例) |
 | 核对个人署名、正文间距或历史引文 | [个人署名](personal-attribution.md) |
 | 编写或审查 README，定位生成内容的修改来源 | [README 规范](project-readme.md) · [维护方式](project-readme.md#维护方式与生成来源) · [许可顺序](project-readme.md#许可提示与完整声明) |
 | 生成或更新首页 | [写入保护](project-readme.md#自动生成前的写入保护) · [多个工具协作](project-readme.md#多个工具协作) · [离线生成](adoption.md#离线生成与规范核对) |
-| 修改或复用规夏里的 Skills | [Skill 维护](skill-maintenance.md) · [选择与按需读取案例](validation/skill-cases.md) · [对照记录](validation/skill-maintenance.md) |
+| 修改或复用规夏里的 Skills | [Skill 维护](skill-maintenance.md) · [选择与按需读取案例](validation/skill-cases.md) |
 | 检查不同 Agent 是否读到并执行规夏 | [试跑样例与判定表](validation/cross-agent-trial.md) |
 | 复测生成协作、许可布局、署名和只读判定 | [文档审查验收案例](validation/document-review-cases.md) |
 | 查展示名、配套仓库和项目关系 | [项目登记](../registry/README.md) · [角色与关系](project-index.md#角色与关系) |
 | 检查仓库或准备规范发布 | [维护工具](../tools/README.md) |
-| 查看按需读取的实测情况 | [幕夏隔离试跑](validation/muxia-readme.md) |
+| 查看按需读取的实测情况 | [规夏本仓接入](validation/self-adoption.md) |
 
 ## 怎样读规则
 
@@ -28,8 +28,14 @@
 
 ## 其他项目怎么采用
 
-先选任务和版本方式，通常在目标项目已有的 `AGENTS.md` 写明触发条件和读取入口。 [接入指南](adoption.md) · [README 接入示例](adoption.md#只接入-readme-规范) · [受限仓库接入](adoption.md#无法新增-agentsmd-时)
+先选任务和版本方式，通常在目标项目已有的 `AGENTS.md` 写明触发条件和读取入口。[接入指南](adoption.md) · [README 接入示例](adoption.md#只接入-readme-规范) · [受限仓库接入](adoption.md#无法新增-agentsmd-时)
 
 ## 发布最新规范
 
-候选版从固定提交试读。参见[发布步骤与校验命令](../tools/README.md#准备规范发布)和[首发演练](validation/release-readiness.md)。
+候选版从固定提交试读。参见[发布步骤与校验命令](../tools/README.md#准备规范发布)。
+
+## 验收与归档
+
+`validation/` 保留可复测的案例和本仓当前接入记录。结项的变更单和试跑报告随 Git 提交归档。移出前先核对原件可恢复，并更新引用。
+
+[查看 1.1.0 及此前的验收记录](https://github.com/XiaTian-X/GuiXia/tree/2a5742e4364e69c48b7eff47af23b295a8f6fd9e/docs/validation)

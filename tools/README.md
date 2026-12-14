@@ -26,12 +26,14 @@ python3 tools/check_latest.py
 
 ```sh
 python3 -B tools/check_links.py --skill-catalog
-python3 -B tools/check_briefs.py --stdin < docs/validation/agent-git.md
-python3 -B tools/check_briefs.py --stdin --high-risk < docs/validation/release-readiness.md
+python3 -B tools/check_briefs.py --stdin < docs/validation/self-adoption.md
+git show 2a5742e4364e69c48b7eff47af23b295a8f6fd9e:docs/validation/release-readiness.md | python3 -B tools/check_briefs.py --stdin --high-risk
 python3 -B -m unittest discover -s tools -p 'test_*.py'
 ```
 
-首条命令仅按 ID 排序输出名称和描述，可用作[对照案例](../docs/validation/skill-cases.md)的选择输入。对照时在两个隔离目录放入各自版本的选项，正文试读再放入对应公开包。不给待测会话判定表或上次输出。上述工具都不调用模型。
+`--skill-catalog` 按 ID 排序输出名称和描述，可用作[对照案例](../docs/validation/skill-cases.md)的选择输入。对照时在两个隔离目录放入各自版本的选项，正文试读再放入对应公开包。不给待测会话判定表或上次输出。
+
+`git show` 示例复查归档的首发变更单，需要本地有 `1.1.0` 的发布提交。上述工具都不调用模型。
 
 ## 更新登记索引
 

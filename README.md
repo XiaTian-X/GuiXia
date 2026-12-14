@@ -79,7 +79,7 @@ python3 tools/check_links.py
 python3 tools/check_briefs.py
 ```
 
-[维护工具与发布步骤](tools/README.md) · [按需读取试跑记录](docs/validation/muxia-readme.md)
+[维护工具与发布步骤](tools/README.md) · [本仓接入验收](docs/validation/self-adoption.md)
 
 ## 许可与署名
 

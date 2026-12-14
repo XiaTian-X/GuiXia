@@ -41,4 +41,4 @@
 
 例如，养夏计划模板与 养夏 YǎngXià 配套，使用者先选模板版本。允夏系列协议提供协议正文及发布历史，允夏 YǔnXià 提供采用工具。夏系列 Logo 设计仓库由 印夏 YìnXià 管理，设计成果有自己的版本与使用声明。
 
-幕夏本地试点的入口是根目录 `AGENTS.md` 的「采用规夏 README 规范」。具体范围与验证结果见[隔离试跑记录](validation/muxia-readme.md)。
+幕夏的[隔离试跑记录](https://github.com/XiaTian-X/GuiXia/blob/2a5742e4364e69c48b7eff47af23b295a8f6fd9e/docs/validation/muxia-readme.md)仅说明当时的验证范围。实际采用情况以目标项目入口为准。
