@@ -1,16 +1,18 @@
 {
-  "version": "1.0.0",
-  "released_at": "2026-12-13",
-  "source_commit": "b6ee9b60774fa1ef5a1d77d9e1c38ca5e7fd22fd",
+  "version": "1.1.0",
+  "released_at": "2026-12-14",
+  "source_commit": "21b198fad11c33c7bc295fb974dc169287d8680c",
   "files": {
-    "docs/adoption.md": "5f5f8c91d3376bd7cf88e846108ea45f4a63918930edd6ccd12d459e72ea4b7d",
-    "docs/development-workflow.md": "53b742bf01c3ac389104c65e3ea15303f4897d0b56330c52e65d5ffae90eae22",
+    "docs/adoption.md": "173d0e894f8b3611d65528597710ed20237e8bb3a849fbfbae976b9ba5bca899",
+    "docs/agent-collaboration.md": "1f287af7c2b0c72ee61a95153164183956735aa0f2cc07c8734cd07c5b137a55",
+    "docs/development-workflow.md": "166b0907515a967b97047a7e1e5ad214f8ee2d93e2f63d54bc0b5ef2d06ff675",
+    "docs/git-workflow.md": "659277a6cb3904b2950e83dbb378b57be17bf3931562c02e4d89e89e1c0ebe00",
     "docs/personal-attribution.md": "f5f728f4959df34ca540c14340cee9a0970b9094cccb2fcdf4ed9bf1fb2419e6",
     "docs/project-naming.md": "46f4a9fc6b31605fdf5fcba5c5928e3cfd7263be745d50c2fde15ab5dc7324fa",
     "docs/project-readme.md": "e3b609d93e1ed850eb27711d27075e7bee3f8674f77c91a01a4bfd7e569b8de7",
     "docs/project-standard.md": "8b76847beda6f544e685e4e0526b7f493e43db32b466369d8a90dbd1b72f73ef",
-    "docs/project-versioning.md": "c387c5cd78bc3ecd71da6f7d18f286e9b9d2ad893d2c2374f007e0edbd0aa5e7",
-    "docs/skill-maintenance.md": "8303a119f17b4cf2a1a1688875cad0558a535bd5b6b87686092819ab4ccee76f",
-    "docs/templates/change-brief.md": "bce68794c8b77bd0462deba5b75c48d04ea233da13827d7371e9e1215701de7b"
+    "docs/project-versioning.md": "fc245c458d36dc10d29e5dd8cef30381bb5c4a8c62c79fb9197fa0fff0b0eab4",
+    "docs/skill-maintenance.md": "375c9efeb62e63f298051ea945ac75644610d3f003186ea83c7ce01441ff8736",
+    "docs/templates/change-brief.md": "624cad2dcce43065ffcd823c7a4f4454286692beda02bb5237693363d5984faa"
   }
 }
