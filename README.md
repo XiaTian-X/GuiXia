@@ -47,8 +47,8 @@ https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/docs/templates/adoption-
 | 规范个人署名和前后空格 | [个人署名](docs/personal-attribution.md) · [历史原文与审查](docs/personal-attribution.md#历史原文与审查) |
 | 编写或审查 README | [信息展示顺序](docs/project-readme.md#信息展示顺序) · [维护方式与生成来源](docs/project-readme.md#维护方式与生成来源) · [交付前核对](docs/project-readme.md#交付前核对) |
 | 评估改动、审查与验收 | [开发流程](docs/development-workflow.md) · [变更单模板](docs/templates/change-brief.md) |
-| 分工、交接与整合 | [Agent 协作与交接](docs/agent-collaboration.md)（工作稿） |
-| 审查提交范围、推送与远端核验 | [Git 提交与推送](docs/git-workflow.md)（工作稿） |
+| 分工、交接与整合 | [Agent 协作与交接](docs/agent-collaboration.md) |
+| 审查提交范围、推送与远端核验 | [Git 提交与推送](docs/git-workflow.md) |
 | 用不同 Agent 交接或审查文档 | [跨 Agent 文档约定](docs/project-standard.md) · [审查判定](docs/project-standard.md#文档维护与审查判定) · [试跑与判定表](docs/validation/cross-agent-trial.md) |
 | 开发或维护 Skill | [Skill 维护](docs/skill-maintenance.md) |
 

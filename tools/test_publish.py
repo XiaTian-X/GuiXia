@@ -168,6 +168,33 @@ except ValueError as error:
         self.assertFalse((self.root / "latest" / self.guide).exists())
         self.tool("check_latest.py", "--release")
 
+    def test_minor_upgrade_keeps_first_release_readable(self):
+        self.publish()
+        first_release = self.commit("Publish original topic")
+        first = json.loads(self.manifest.read_bytes())
+        (self.root / self.topic).write_bytes(b"# Topic\n\nAdditional example.\n")
+        self.source = self.commit("Extend topic without moving it")
+        self.publish("1.1.0", paths=[self.topic, self.guide])
+        self.commit("Add optional guide")
+        second = json.loads(self.manifest.read_bytes())
+        self.assertEqual(set(first["files"]) | {self.guide}, set(second["files"]))
+
+        # A task keeps its original manifest. Only a new task sees the new source.
+        for manifest, expected in [(first, b"# Topic\n"), (second, b"# Topic\n\nAdditional example.\n")]:
+            self.assertEqual(set(manifest), {"version", "released_at", "source_commit", "files"})
+            self.assertRegex(manifest["version"], r"^1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
+            blob = subprocess.check_output(
+                ["git", "cat-file", "blob", f"{manifest['source_commit']}:{self.topic}"],
+                cwd=self.root, env=self.env,
+            )
+            self.assertEqual(blob, expected)
+            self.assertEqual(hashlib.sha256(blob).hexdigest(), manifest["files"][self.topic])
+
+        self.git("restore", "--source", first_release, "--staged", "--worktree", "--", "latest/")
+        self.tool("check_latest.py", "--staged", "--release")
+        self.assertEqual(json.loads(self.manifest.read_bytes()), first)
+        self.assertFalse((self.root / "latest" / self.guide).exists())
+
     def test_version_binds_date_files_and_source(self):
         self.publish()
         self.commit("Release")

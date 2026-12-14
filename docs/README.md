@@ -7,11 +7,11 @@
 | 让 Agent 为当前项目首次接入规夏 | [首次接入模板](templates/adoption-prompt.md) · [一条指令接入](../README.md#在其他项目中采用) · [验证接入](adoption.md#验证接入) |
 | 维护规夏规范、跨 Agent 审查文档 | [项目规范与跨 Agent 文档约定](project-standard.md) · [审查判定](project-standard.md#文档维护与审查判定) |
 | 了解改动、审查、验证和交付怎么做 | [开发流程](development-workflow.md) |
-| 安排并行工作、接手任务或整合结果 | [Agent 协作与交接](agent-collaboration.md)（工作稿） |
-| 核查待提交内容、推送范围与实际结果 | [Git 提交与推送](git-workflow.md)（工作稿） |
+| 安排并行工作、接手任务或整合结果 | [Agent 协作与交接](agent-collaboration.md) |
+| 核查待提交内容、推送范围与实际结果 | [Git 提交与推送](git-workflow.md) |
 | 验证协作与 Git 交付判断 | [隔离案例](validation/agent-git-cases.md) · [对照记录](validation/agent-git.md) |
 | 确定展示名、仓库名和程序标识，核对 GitHub 简介 | [项目命名](project-naming.md) · [兼容拼音](project-naming.md#兼容拼音) · [GitHub About](project-naming.md#github-about) |
-| 为项目、模板或实际成果编号 | [版本号规范](project-versioning.md) · [试读样例](validation/versioning.md#试读样例) |
+| 为项目、模板或实际成果编号 | [版本号规范](project-versioning.md) · [试读样例](validation/versioning.md#试读样例) · [规范兼容性复核](validation/standards-compatibility.md) |
 | 核对个人署名、正文间距或历史引文 | [个人署名](personal-attribution.md) |
 | 编写或审查 README，定位生成内容的修改来源 | [README 规范](project-readme.md) · [维护方式](project-readme.md#维护方式与生成来源) · [许可顺序](project-readme.md#许可提示与完整声明) |
 | 生成或更新首页 | [写入保护](project-readme.md#自动生成前的写入保护) · [多个工具协作](project-readme.md#多个工具协作) · [离线生成](adoption.md#离线生成与规范核对) |
