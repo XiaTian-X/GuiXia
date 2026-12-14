@@ -20,7 +20,7 @@
 | 复测生成协作、许可布局、署名和只读判定 | [文档审查验收案例](validation/document-review-cases.md) |
 | 查展示名、配套仓库和项目关系 | [项目登记](../registry/README.md) · [角色与关系](project-index.md#角色与关系) |
 | 检查仓库或准备规范发布 | [维护工具](../tools/README.md) |
-| 查看按需读取的实测情况 | [规夏本仓接入](validation/self-adoption.md) |
+| 验证按需读取和多仓接入 | [分流与交接案例](validation/adoption-cases.md) · [规夏本仓接入](validation/self-adoption.md) |
 
 ## 怎样读规则
 

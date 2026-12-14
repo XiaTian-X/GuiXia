@@ -32,8 +32,8 @@
 | .gitignore | 2cb3c1756cd52f19d39828ccb792825dcccbaf08a1ade62d513c6ff9ef04ce82 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | AGENTS.md | efb883fdc4ac5b852cb442a49570a2af144bf99259795c017d9f6ac2a9ce5f97 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | README.md | 9a992981f5ead4f17f84b696f96c431cfe4b13bf6caa63ac05010cc0907934a7 | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
-| docs/README.md | 295c7f3f728d8e82c1ba1155290d4a45154d261fcc8b003a51f8a8723592078e | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/adoption.md | 173d0e894f8b3611d65528597710ed20237e8bb3a849fbfbae976b9ba5bca899 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/README.md | a4e07ebc7bc6363f5a3418a0e32d00d8a77b5469e6eee90fa5dd63991439fd58 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/adoption.md | daf6cec4a404a58420bfa476ff5a2e2b57f6be48c5652930737d6c40dbe2cae7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/agent-collaboration.md | 1f287af7c2b0c72ee61a95153164183956735aa0f2cc07c8734cd07c5b137a55 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/development-workflow.md | 166b0907515a967b97047a7e1e5ad214f8ee2d93e2f63d54bc0b5ef2d06ff675 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/git-workflow.md | 659277a6cb3904b2950e83dbb378b57be17bf3931562c02e4d89e89e1c0ebe00 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -44,8 +44,9 @@
 | docs/project-standard.md | 8b76847beda6f544e685e4e0526b7f493e43db32b466369d8a90dbd1b72f73ef | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-versioning.md | fc245c458d36dc10d29e5dd8cef30381bb5c4a8c62c79fb9197fa0fff0b0eab4 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/skill-maintenance.md | 375c9efeb62e63f298051ea945ac75644610d3f003186ea83c7ce01441ff8736 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/templates/adoption-prompt.md | 5c380dcf6fe141333698256a3fd268dd14306f550a1dbfb6ce0ec1493c07c9ac | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/templates/adoption-prompt.md | bac5e83c6e7397162cd7ecfa66c2475156e20c5c9f630f1410f483ea345d69a5 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/templates/change-brief.md | 624cad2dcce43065ffcd823c7a4f4454286692beda02bb5237693363d5984faa | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/adoption-cases.md | 0aec16bb8f129f325356982c1d0c767c3eca919eacaec595fb59664d7aed0bee | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/agent-git-cases.md | 92498fd88fe14133f95932ba16a82871784292c2db62f1b23055ca326e37e119 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/cross-agent-trial.md | a78e38da0004edf240c15c45e5145c111616cb57e2cce5235ec468a08735707f | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/document-review-cases.md | 8ee5c19a744ce293f3e1852bed2051eed34da474c6351dc275577ac9de5816e1 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
