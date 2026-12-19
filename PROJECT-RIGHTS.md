@@ -13,7 +13,7 @@
 - 交付范围：规夏 GuīXià 仓库中的规范、模板、源码、项目登记和 Skills，按下表所列文件及内容版本交付。
 - 接收者：通过 GitHub 获取本仓库材料的公众
 
-采用日期：2026-12-14
+采用日期：2026-12-19
 
 - 版本策略：明示跟随后续版本
 - 基准版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
@@ -38,8 +38,8 @@
 | docs/development-workflow.md | 166b0907515a967b97047a7e1e5ad214f8ee2d93e2f63d54bc0b5ef2d06ff675 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/git-workflow.md | 659277a6cb3904b2950e83dbb378b57be17bf3931562c02e4d89e89e1c0ebe00 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/personal-attribution.md | f5f728f4959df34ca540c14340cee9a0970b9094cccb2fcdf4ed9bf1fb2419e6 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/project-index.md | f4534254277697e09a88f51d0818b52808b013f864d5a4e3efd3f3d921d10e03 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/project-naming.md | 46f4a9fc6b31605fdf5fcba5c5928e3cfd7263be745d50c2fde15ab5dc7324fa | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/project-index.md | 4bdeda2f1b03f07ae059d147c6ce84e04c680666348975a50e41d069f8fe8f78 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/project-naming.md | 1d7cfc7b49e3efd98a5c6b9285b0d9a68b6ac04b514fa7b171f1ac238d12f9dd | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-readme.md | e3b609d93e1ed850eb27711d27075e7bee3f8674f77c91a01a4bfd7e569b8de7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-standard.md | 8b76847beda6f544e685e4e0526b7f493e43db32b466369d8a90dbd1b72f73ef | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-versioning.md | fc245c458d36dc10d29e5dd8cef30381bb5c4a8c62c79fb9197fa0fff0b0eab4 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -66,8 +66,8 @@
 | latest/docs/skill-maintenance.md | 375c9efeb62e63f298051ea945ac75644610d3f003186ea83c7ce01441ff8736 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | latest/docs/templates/change-brief.md | 624cad2dcce43065ffcd823c7a4f4454286692beda02bb5237693363d5984faa | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | latest/manifest.json | a67573b5305b7403f70a7af6443c8e0fa9e25d9402a791d8c8a7e87a30ff538f | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| registry/README.md | d9bb84279075b5ab5ea93608e388d4030d6e5b12e0b685f54c69ea95767ca57d | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| registry/projects.toml | aa85a048cbd75c8fe23dd46186900629d74d889ff693284f0a3e341ac5af9f83 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| registry/README.md | 5b94d3ca3d8cb2a564e8970a51dbeb2643e4b1d6b4e8451d1342429d9959dd31 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| registry/projects.toml | b8481f51631167fe2e107d48d4ab04fedb0b6e0243248263e51dbdae5dddaed7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | skills/craft-audio-prompts/SKILL.md | 33cfa2a556519ef82d011b24abce5f2a42c57d977792ee83bba7b8e5e59a0112 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/agents/openai.yaml | 0496cc46205b5f3d0532cd20dbe99f6280db434ec831fbd0a6fd55b18f872b48 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/assets/icon.svg | d80a4c3e0fd2efa7af88433a53b25a92c78a644175c6669dd78fee50fb53acf6 | 排除于本次授权 |
@@ -172,12 +172,12 @@
 | tools/check_delivery.py | f9914fe8423c62864a987e0b5025e3f1a8022e9926da238e4589f036c1e502c6 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_latest.py | 0a855384d64b24120652cf54e1c8bcc1cdbaf07f106a6e6a509c51e2746bd1a7 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_links.py | beca4635e5eafc1373a4686f9b94c8b205831611319133430603c2e2b2373bc0 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| tools/check_registry.py | e2541f82b80708ca5317ac29cbadd88e478966a53799508573d0b02abc3884b6 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
+| tools/check_registry.py | 4ef23cf1ec1ebfcae8e3b9de8501a8776b180818e10181281bcea6f2e37f0830 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/publish.py | 3b84a37140e334043b2aa937acf141274ef453a0ef0b318d2ab4bbd68f1891df | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/repository.py | 4b26d04c4e3b542b8fb5aeb2eee00bc81dc1e9c7501126c16bd7dd7b6845de12 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/test_maintenance.py | 4b5688644542c56492ccca03fbadf256a479ae786a37977c5461835fda7acf41 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/test_publish.py | c4f81ad4c987c2fce412a237bc1c72f0f0fdd630ccc23ce1dc089e40ae430956 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| tools/test_registry.py | 73611aaa85f1ffdd15411dffb30f3de9f24b2adc16bf05452e638589838cac9d | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
+| tools/test_registry.py | 0b43eb7ac15616023c7ce37f7b93b141f9fd81e202e46feb45773fe0ef856907 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 
 范围按列出的内容快照确定。文件名和管理记录不是额外的下游许可条件。
 排除项只表示未由本声明授权，不证明其不在交付物中或无需履行其他条件。

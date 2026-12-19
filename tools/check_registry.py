@@ -17,6 +17,8 @@ from repository import ROOT, read_file, read_source, require_commit
 
 
 REGISTRY = ROOT / "registry"
+PRIMARY_HEADER = "| 项目 ID | 展示名 | 名称依据 | 命名系列 | 主仓库 |"
+LEGACY_PRIMARY_HEADER = "| 项目 ID | 展示名 | 名称依据 | 系列 | 主仓库 |"
 SOURCES = {"confirmed": "维护者确认", "readme": "README 一级标题", "pending": "待确认"}
 ROLES = {
     "primary": "主项目", "template": "模板", "content": "内容",
@@ -106,7 +108,7 @@ def read_projects(source: str | None) -> dict:
             if not isinstance(value, str) or not value.isprintable() or not value or value.strip() != value:
                 raise ValueError(f"{key}.{field} 需要无首尾空白的非空文本")
         if "series" in record and not IDENTIFIER.fullmatch(record["series"]):
-            raise ValueError(f"{key} 的系列 ID 无效")
+            raise ValueError(f"{key} 的命名系列 ID 无效")
         if record["name_source"] not in SOURCES:
             raise ValueError(f"{key} 的名称依据无效")
         # The original registry contained primary projects only.
@@ -157,7 +159,9 @@ def index_text(projects: dict) -> str:
         "",
         "## 主项目",
         "",
-        "| 项目 ID | 展示名 | 名称依据 | 系列 | 主仓库 |",
+        "「—」表示未登记命名系列。标志所体现的品牌归属另见[命名系列与品牌系列](../docs/project-index.md#命名系列与品牌系列)。",
+        "",
+        PRIMARY_HEADER,
         "| --- | --- | --- | --- | --- |",
     ]
     related = []
@@ -196,6 +200,14 @@ def index_text(projects: dict) -> str:
 """
 
 
+def historical_rows(text: str) -> list[str]:
+    """Ignore historical prose changes and accept the original primary table heading."""
+    rows = [line for line in text.splitlines() if line.startswith("|")]
+    if rows and rows[0] == LEGACY_PRIMARY_HEADER:
+        rows[0] = PRIMARY_HEADER
+    return rows
+
+
 class HeaderImages(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -212,7 +224,13 @@ def check_logos(images: list, title: str, logo: dict | None) -> None:
     for alt, url in images:
         if not alt or re.search(r"shields\.io|badge", url, re.I):
             continue
-        if (re.search(r"logo|wordmark|primary|brand", url.split("?")[0], re.I)
+        path = url.split("?", 1)[0].split("#", 1)[0]
+        # A labelled promo card may share a repository with logos. Keep any
+        # logo hints in its own filename and all path hints for other images.
+        filename = path.rsplit("/", 1)[-1]
+        if nfc(alt) == f"{title} 宣传图" and re.search(r"(?:^|[-_])card[-_.]", filename, re.I):
+            path = filename
+        if (re.search(r"logo|wordmark|primary|brand", path, re.I)
                 or alt.rstrip().lower().endswith(" logo")):
             names.add(nfc(alt))
     if not names:
@@ -299,9 +317,8 @@ def main():
     current = read_source(args.source, name) if args.source else read_file(name)
     actual = current.decode("utf-8").replace("\r\n", "\n")
     if args.source:
-        # Older index versions have different introductory text and instructions.
-        actual = [line for line in actual.splitlines() if line.startswith("|")]
-        content = [line for line in content.splitlines() if line.startswith("|")]
+        actual = historical_rows(actual)
+        content = historical_rows(content)
     if actual != content:
         raise ValueError("项目索引与登记表不一致，请先核对来源和现有改动，参见 tools/README.md 的更新登记索引步骤")
     pending = sum(record["name_source"] == "pending" for record in projects.values())

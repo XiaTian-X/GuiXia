@@ -4,7 +4,9 @@
 
 ## 主项目
 
-| 项目 ID | 展示名 | 名称依据 | 系列 | 主仓库 |
+「—」表示未登记命名系列。标志所体现的品牌归属另见[命名系列与品牌系列](../docs/project-index.md#命名系列与品牌系列)。
+
+| 项目 ID | 展示名 | 名称依据 | 命名系列 | 主仓库 |
 | --- | --- | --- | --- | --- |
 | `guixia` | 规夏 GuīXià | 维护者确认 | xia | [GuiXia](https://github.com/XiaTian-X/GuiXia) |
 | `muxia` | 幕夏 MùXià | 维护者确认 | xia | [MuXia](https://github.com/XiaTian-X/MuXia) |
@@ -13,6 +15,7 @@
 | `tongxia` | 同夏 TóngXià | 维护者确认 | xia | [TongXia](https://github.com/XiaTian-X/TongXia) |
 | `mengxia` | 梦夏 MèngXià | 维护者确认 | xia | [MengXia](https://github.com/XiaTian-X/MengXia) |
 | `yunxia` | 允夏 YǔnXià | 维护者确认 | xia | [YunXia](https://github.com/XiaTian-X/YunXia) |
+| `dayforge` | 习以成常 DayForge | 维护者确认 | — | [DayForge](https://github.com/XiaTian-X/DayForge) |
 
 ## 配套与关联项目
 

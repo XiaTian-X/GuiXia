@@ -47,6 +47,12 @@ repository = "https://github.com/XiaTian-X/YunXia"
 series = "xia"
 name_source = "confirmed"
 
+[projects.dayforge]
+role = "primary"
+display_name = "习以成常 DayForge"
+repository = "https://github.com/XiaTian-X/DayForge"
+name_source = "confirmed"
+
 # 按配套仓自己的标题登记。
 [projects.yangxia-templates]
 role = "template"
