@@ -13,7 +13,7 @@
 - 交付范围：规夏 GuīXià 仓库中的规范、模板、源码、项目登记和 Skills，按下表所列文件及内容版本交付。
 - 接收者：通过 GitHub 获取本仓库材料的公众
 
-采用日期：2026-12-19
+采用日期：2026-12-24
 
 - 版本策略：明示跟随后续版本
 - 基准版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
@@ -51,7 +51,7 @@
 | docs/validation/cross-agent-trial.md | a78e38da0004edf240c15c45e5145c111616cb57e2cce5235ec468a08735707f | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/document-review-cases.md | 8ee5c19a744ce293f3e1852bed2051eed34da474c6351dc275577ac9de5816e1 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/self-adoption.md | 683294b3f0f1906ef77706eb0a969023480bdccb505b09a4827fa55a71182efe | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/validation/skill-cases.md | 712e2de93cc7772348083e8b34d86389617ec3a6ce8392542e083c38ae1cb279 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/skill-cases.md | 514f973b060c8b8ab010adfd1311881c808b1b8bb6de5031d95a063d900608ea | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/versioning.md | de0fc4a70facfb8e620af1b6047629cd63f6012b4f7fa408522467b5c3326477 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | latest/README.md | 3827d0cbcef06c6f76668fd436de611f871f3db666be11e75fd8de0ab82b11da | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | latest/docs/adoption.md | 173d0e894f8b3611d65528597710ed20237e8bb3a849fbfbae976b9ba5bca899 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -68,15 +68,16 @@
 | latest/manifest.json | a67573b5305b7403f70a7af6443c8e0fa9e25d9402a791d8c8a7e87a30ff538f | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | registry/README.md | 5b94d3ca3d8cb2a564e8970a51dbeb2643e4b1d6b4e8451d1342429d9959dd31 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | registry/projects.toml | b8481f51631167fe2e107d48d4ab04fedb0b6e0243248263e51dbdae5dddaed7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| skills/craft-audio-prompts/SKILL.md | 33cfa2a556519ef82d011b24abce5f2a42c57d977792ee83bba7b8e5e59a0112 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-audio-prompts/agents/openai.yaml | 0496cc46205b5f3d0532cd20dbe99f6280db434ec831fbd0a6fd55b18f872b48 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-audio-prompts/SKILL.md | aa810d68a8c17a7231f59267aecc440f46c8d01f16865030b8ff27eb82ec8e6f | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-audio-prompts/agents/openai.yaml | 0fcc28a842a7ec9ac89288e4c092a28314929f5521356031a07eeda313af2a84 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/assets/icon.svg | d80a4c3e0fd2efa7af88433a53b25a92c78a644175c6669dd78fee50fb53acf6 | 排除于本次授权 |
-| skills/craft-audio-prompts/references/intake-and-flow.md | a74bc4f38f0baea8440b2eded802615e9d502c935e0073f04576599a42010e8f | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-audio-prompts/references/intake-and-flow.md | e00b4050b035bd5ab8d6861836b92131e697a97bfcbb1dc1a4c574622fc071df | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/references/output-and-review.md | 367f66f559ee31ea4bebfbddee19c3a61278680c511e06483641aa422b6891e6 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/references/platform-fish.md | f9b300d41214c0ef9383c40a88b0f3c4bf2514c5d8492ef070b373b1d900c51a | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/references/platform-grok.md | b97033bc8b49e0814ab3ded193b2bf7dc980d7722ef10088c591ee8704917daa | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-audio-prompts/references/platform-rules.md | 32ad6a6055008c0c35eb1ca71ea5ab05d1c7e9974be8660c029610d6b5a622c6 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-audio-prompts/references/script-and-sound.md | 71933db1dfdf3529606f9babcd1d0258cfbc37a253c6258d7076b86a5103a278 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-audio-prompts/references/platform-openai-sound.md | 9a31c73f479bf8b25fb27d1b941df60b3d7c7f64cae7822fb641887012515be6 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-audio-prompts/references/platform-rules.md | 3510a8ee55211919a7b2290a41cdd4b7249c940415daede8d40b1dd62233d555 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-audio-prompts/references/script-and-sound.md | 4c9c35b2400d38a37e1e4ac280aa86f10f9c2b0e898a9e6dbfb2b149861633ff | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/references/seed-audio-and-mimo.md | 5a3cbc4a1a7f699ad44b873f2412f04b10d5a382059018fbe3642b320d4088de | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-audio-prompts/references/voice-and-performance.md | 2f9b65f8254444a175c0ebb1744f490302b3b03eb15274102d908d6b4a9b4aaf | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-image-prompts/SKILL.md | 46993ff16def8dd187d482d6f1542df238313d4d5fad18dc53fa0949e6ea31e4 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
@@ -105,15 +106,16 @@
 | skills/craft-image-prompts/references/visual-briefs.md | bc9cda350249a7aa700e1e9af2e94a074e3f93fb72b3949c4f1364f794246459 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-image-prompts/scripts/check_mask_preservation.py | b3458b8ab830e598eb2e03eabfe4e981a8866a37447ec456bbeb82a40d1a32ab | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-image-prompts/scripts/inspect_image_asset.py | 33fdd687bb40f3b749b97f656b9dc0e01d1dc0528817b61944f7da251491a0c1 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-music-prompts/SKILL.md | 8aef9d5369026f36f8a299edfd1f669c672eaae2540443163a4d5c1af071eea8 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-music-prompts/SKILL.md | 377e028bf9edb327d75570a8cdf6d196856daa65dd40b5ac51b4539d513b5b98 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-music-prompts/agents/openai.yaml | 6f67b1dcb3baa7fa097b4352006203d9234aa949cbfcf39c440b13600efa0d57 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-music-prompts/assets/icon.svg | 49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee | 排除于本次授权 |
-| skills/craft-music-prompts/references/conversation-and-output.md | 24f0a7cbaad5f69d787feb99d0dab03deb29c84f473efd146f600f24feaa2108 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-music-prompts/references/conversation-and-output.md | 7ea7c0f0c7a54c8ea5060dfb3a7093b1fb1d1eb3f3025fdbcf6b58f5f89e03d3 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-music-prompts/references/examples.md | 151479b9d478f17ad7631a31def698103a598c58bc445d7d748d9b387355e063 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-music-prompts/references/iteration.md | 4b20a34a6749223361b6756cc7ce8d03a6e9b7c42a5c4b21e922e7ef3c111c83 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-music-prompts/references/models.md | 42510cb7a3afcf5df5f19e58700dc2aab37fc0fb5a7055abb18988167c4895fa | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-music-prompts/references/iteration.md | 1bf60b3511efd4f523bbd5272b7974b9a173e05272b3f8d9d37790be2f610ee8 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-music-prompts/references/models.md | 5ff8519642669958c9d052fefd15687724c0c860f6ebca6421997f66386d2f76 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-music-prompts/references/platform-openai-sound.md | ba508dd2fbbbb73889aa49d3b6a89b9dee855d8fbcf4fe53f9f977263241adf7 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-music-prompts/references/reference-tracks.md | a605169e6557eb520690c7c75de42d0a77f7ddcb5c4f4b2ddbe8f3fba55ee2e9 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-music-prompts/references/scenes.md | aa20535d9a528ba0956216e276c257a5ea6b7b2a7b718a6f343a0412671b5d8a | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-music-prompts/references/scenes.md | e2e9405fd6818cd9e016c23064dab900fa325bc4c8311bd3cb47bd6438a4e15c | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-music-prompts/references/sources-and-public-skills.md | 47edaef0c120a709c8e43391528d094ba51cbeb668693c12b0212d87707002f7 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-platform-copy/SKILL.md | c3dc025045b0ab53f9822e74ff33a2b6df1c692a39db8614496532df4b21981a | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-platform-copy/agents/openai.yaml | 0535e90b2eb681aa397a4ec8f34835d8cf675f3fe62892bff2681b65197ed103 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
@@ -123,12 +125,12 @@
 | skills/craft-platform-copy/references/review-protocol.md | 9130742983d9eba2cd3de6cf118c1099804b13296e10e09923c4dadb242ea66a | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-platform-copy/references/source-register.md | 2fe9a7b9d991c0e9bc43e13b0e6570034099f830885790d78fe456b80bb97844 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-platform-copy/references/writing-playbook.md | ed394753504e997bb8225540a188c5c329687db1050b2d53a931fc98b1b81c87 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-video-prompts/SKILL.md | 1ddb040795315a38db08f7a1d1e69802e98c85a618a67ab34c3fdf1746e7dbea | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-video-prompts/SKILL.md | d2498113bbb6b5a9d3771e9408fb7a8b942ca74871fc62c895cbd3d0e1a1c2f9 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-video-prompts/agents/openai.yaml | 745ebc818070eb61e2435a2c2d37ace024254b6821c12d0c67dc722a43b56d63 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-video-prompts/assets/icon.svg | 49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee | 排除于本次授权 |
-| skills/craft-video-prompts/references/continuity-and-handoffs.md | c641c6d38c8af5089b14a5e34a6bc170b0eb84afd67861b307e2d4cd7c190320 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-video-prompts/references/continuity-and-handoffs.md | 8ae9dc9ba1c4bc0825a63a0e502fe5a3f991c673b3786afeff7df6e3105dba0f | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-video-prompts/references/examples.md | ee7fdeb343fe4a39c75a5cc269f68b06577f6b0fb9e930784f077f3723876f73 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| skills/craft-video-prompts/references/iteration.md | 16487db7e34c30a25150cfb67777911e14cac7edbeb97ec12e98e241b890f586 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
+| skills/craft-video-prompts/references/iteration.md | cbf6f9d0092885396e8d2b76dc33a1d8c4bd7ce3a80a1d6e471fa24c55036470 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-video-prompts/references/motion-and-modes.md | a62ba860ae3a4bc15589420f63ab4afb055c07d9c718dcada50fb067cd20d050 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-video-prompts/references/platform-bailian-happyhorse.md | df8ceda739810a2344328161a33bd864a960ab310efaf73e9194926ac19d438a | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/craft-video-prompts/references/platform-firefly-luma.md | 6bb30b2f972bdeae22dc624b3da3cf1d3b151a074c9d40d5162f2818d7438fb2 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |

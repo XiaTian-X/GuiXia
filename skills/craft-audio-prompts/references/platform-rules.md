@@ -62,7 +62,8 @@
 | **ElevenLabs** | 具体型号的 Audio Tags、SSML、声音设置和多角色入口；SFX 另查 | [TTS 操作](https://elevenlabs.io/docs/eleven-creative/playground/text-to-speech)、[v4 型号](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4) |
 | **Gemini TTS** | 台词与风格输入、多说话人定义、预置／自定义声音限制；Live 是另一工作流 | [语音生成](https://aistudio.google.com/docs/speech-generation) |
 | **Google Cloud TTS** | Chirp 与其他引擎各自的语言、SSML、流式和声音支持；不套 Gemini API | [Chirp 3 HD](https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd) |
-| **OpenAI** | 核当前 Speech／Realtime 接口、型号生命周期、声音与指令位置；ChatGPT 语音与 API 区分 | [语音生成](https://developers.openai.com/api/docs/guides/text-to-speech)、[型号迁移](https://developers.openai.com/api/docs/deprecations) |
+| **OpenAI Sound** | ChatGPT／Codex 的合成语音与对白。按角色保留台词和表演要求 | [Sound 语音与音效](platform-openai-sound.md) |
+| **OpenAI Speech／Realtime** | 核当前接口、型号生命周期、声音与指令位置。另区分 ChatGPT 语音对话 | [语音生成](https://developers.openai.com/api/docs/guides/text-to-speech)、[型号迁移](https://developers.openai.com/api/docs/deprecations) |
 | **Azure Speech** | DragonHD、MAI 与其他声音族的 SSML 支持不同；核自定义声音准入和预览状态 | [HD 声音](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/high-definition-voices)、[MAI 声音](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-voices) |
 | **Amazon Polly** | 引擎、声音与语言组合；按该引擎核 SSML，不把 Neural 能力套到 Generative | [声音目录](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html)、[Generative](https://docs.aws.amazon.com/polly/latest/dg/generative-voices.html) |
 | **Cartesia** | 速度、音量、情绪的真实参数和适用语言；速度控制不等于固定时长倍率 | [控制说明](https://docs.cartesia.ai/build-with-cartesia/capability-guides/volume-speed-emotion) |
@@ -91,6 +92,7 @@ Murf、WellSaid、LOVO／Genny、Typecast、Descript、Play 系服务等创作�
 
 | 平台／路线 | 应如何组织输入 | 查证入口 |
 | --- | --- | --- |
+| **OpenAI Sound** | 用自然语言交代声源、时机、听音位置和叠加关系，成品按实际声源分别制作 | [Sound 语音与音效](platform-openai-sound.md) |
 | **Seed Audio** | 角色、原台词、动作、环境和时间关系组成场景提示；按版本及实际入口核参考与分轨 | [1.5 发布说明](https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production)；另读专门参考 |
 | **Qwen Audio Next** | 使用专门场景音频脚本／prompt 与参考机制；不套普通 TTS 或开放 Qwen3-TTS 参数 | [模型](https://help.aliyun.com/en/model-studio/qwen-audio-3-1-tts-next)、[场景音频 API](https://help.aliyun.com/en/model-studio/audio-generation-api) |
 | **StepAudio Gen** | 角色、脚本、场景声音与出现顺序；保持 preview 信息；参考能力单独核 | [Gen 指南](https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-gen) |
@@ -124,7 +126,7 @@ Murf、WellSaid、LOVO／Genny、Typecast、Descript、Play 系服务等创作�
 
 - 官方页面不可读时，换官方语言版本、同站接口页或官方仓库；仍无法确认则清楚列未知项，请用户提供入口说明，或询问是否先交通用稿。
 - 原参考与当前官方规则冲突时采用当前适用规则并说明影响；不要改写用户需求来隐藏不兼容。
-- 服务已停止、型号退役、账号未开通时，说明实际障碍；已有适用代选授权时核验后选择，未获相应授权时给少量可核候选并请用户选择。不要扩大授权或悄悄替换工具。
+- 提示词选型遇到停服、型号退役或账号门槛时说明障碍，按已有代选授权或用户选择处理。Sound 的制作故障按官方流程处理，不套用选型建议。
 - 在实际克隆、上传私人素材、商用交付、独立音效转售或公开发布相关时，核所选入口对应的同意、数据处理、输出许可与标识要求。普通提示词写作不强加与任务无关的全部审批。
 - 套餐免费、代码开源或能调用 API，均不自动证明任意输出用途合法。也不能因条款暂未查明就声称明确禁止。
 - 不把广告的“高一致性”“精准同步”变成经自己实测的结论；任何生成效果承诺都需相应实际证据。
