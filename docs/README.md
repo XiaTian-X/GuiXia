@@ -16,10 +16,12 @@
 | 编写或审查 README，定位生成内容的修改来源 | [README 规范](project-readme.md) · [维护方式](project-readme.md#维护方式与生成来源) · [许可顺序](project-readme.md#许可提示与完整声明) |
 | 生成或更新首页 | [写入保护](project-readme.md#自动生成前的写入保护) · [多个工具协作](project-readme.md#多个工具协作) · [离线生成](adoption.md#离线生成与规范核对) |
 | 修改或复用规夏里的 Skills | [Skill 维护](skill-maintenance.md) · [选择与按需读取案例](validation/skill-cases.md) |
+| 给个人短剧、随拍、口播或切片安排观众提示 | [通用内容提示标识显示规范](special/video-notice/README.md) · [配套 Skill](../skills/apply-video-notice-standard/SKILL.md) |
 | 检查不同 Agent 是否读到并执行规夏 | [试跑样例与判定表](validation/cross-agent-trial.md) |
 | 复测生成协作、许可布局、署名和只读判定 | [文档审查验收案例](validation/document-review-cases.md) |
 | 查展示名、配套仓库和项目关系 | [项目登记](../registry/README.md) · [角色与关系](project-index.md#角色与关系) |
 | 检查仓库或准备规范发布 | [维护工具](../tools/README.md) |
+| 单独交付或引用专项应用规范及配套 Skill | [专项清单与按需获取](special/README.md) · [交付指南](special-release.md) · [联验记录](validation/special-index.md) |
 | 验证按需读取和多仓接入 | [分流与交接案例](validation/adoption-cases.md) · [规夏本仓接入](validation/self-adoption.md) |
 
 ## 怎样读规则

@@ -1,0 +1,19 @@
+{
+  "files": {
+    "README.md": "bd1f7af717a142fd575953f6d13deaeeb54c58622a4e12b4d63ad282e0e35212",
+    "manifest.json": "c9ab27c1b551a028806f4028c31a0498d596dda5a71cddbc072d63c730602361",
+    "read.py": "a1d9e09855b6760d79a36e7487c18f6eda7b664e85e80ee9bfd7fdd34b5ef82c",
+    "reader.py": "abd2ee40f13c3e20a9c39ed544014ee9da2e785abf711756b3f0d638fcbe6210",
+    "standard.json": "4b68cc247ec06abc25009bd3e49f8cfd67349d5527de214c77e54cbc04550f1a",
+    "standard.md": "65146c94dd15239bb6d56b109e79cf880a50b2800528c6a4575fee80875510d2"
+  },
+  "format": "special-release-1",
+  "id": "video-notice",
+  "kind": "standard",
+  "plan_sha256": "cfb5499f3aa6a1afde9c9cbfa7d1aec91192f5004c788a2516abf6b29691609a",
+  "protocol": 3,
+  "scope": "release",
+  "tree_sha256": "7f17fc27f2589d3d343843a79cb320b42f52ec438e037f489da3471021f51da6",
+  "version": "0.1.0",
+  "zip_sha256": "445bd4566807b3240d5ea2243be1207bace93c695145c9977f4b57569316353a"
+}

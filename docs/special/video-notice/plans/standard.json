@@ -1,0 +1,12 @@
+{
+  "files": {
+    "reader.py": "abd2ee40f13c3e20a9c39ed544014ee9da2e785abf711756b3f0d638fcbe6210",
+    "standard.json": "4b68cc247ec06abc25009bd3e49f8cfd67349d5527de214c77e54cbc04550f1a"
+  },
+  "id": "video-notice",
+  "probe": "ar",
+  "protocol": 3,
+  "reader": "reader.py",
+  "rules": "standard.json",
+  "version": "0.1.0"
+}

@@ -1,0 +1,11 @@
+interface:
+  display_name: "预录视频内容提示与标识"
+  short_description: "判断视频是否需要提示、怎样说、何时出现，按实际材料复核"
+  default_prompt: "请用 $apply-video-notice-standard 看看这段口播稿有哪些信息需要提前告诉观众。需要时给出一句自然的提示和出现位置，另列成片时再查的事项。"
+policy:
+  products:
+  - "chatgpt"
+  - "codex"
+  - "api"
+  - "atlas"
+  allow_implicit_invocation: true

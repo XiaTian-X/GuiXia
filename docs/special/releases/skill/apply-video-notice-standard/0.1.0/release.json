@@ -1,0 +1,31 @@
+{
+  "files": {
+    "SKILL.md": "aba0e60ea79d6cfdf1c94dd1e7f05f7c7f2d26bc2c1d4c984ddfc690561d2d6c",
+    "agents/openai.yaml": "4e7b35acc0a6f7cd874b06cf431373b7b31c0c41be931e1368939d1f236dd866",
+    "references/continuity.md": "d534eb346cd313919eb5f97ad1d982240d8b89b1aa3427205a879570097bcfb1",
+    "references/materials.md": "75a200e45117f419a6caf937c18bc6f4fb36a23f7f2da2389286f2a29d2feef6",
+    "references/reading.md": "e05904a5090521f2b3b712b50a18673298a27287ba06c7e104340b365d2608c9",
+    "references/review.md": "0e290658b07c1d840e03aa4f368b314b4d0db839b6d5a50751d4a1b60821e2d7",
+    "references/standard/reader.py": "abd2ee40f13c3e20a9c39ed544014ee9da2e785abf711756b3f0d638fcbe6210",
+    "references/standard/standard.json": "4b68cc247ec06abc25009bd3e49f8cfd67349d5527de214c77e54cbc04550f1a",
+    "references/standard/standard.md": "65146c94dd15239bb6d56b109e79cf880a50b2800528c6a4575fee80875510d2",
+    "scripts/map_insertions.py": "0f8bd24f13eaf0e945fd6ae6ee59a26a29e460bbb2d048f4f2203b61675c075f",
+    "scripts/read_notice.py": "a94b956881a51e1de68df5fdff26a159800298f8fc9d9b28650cd845a933e23d",
+    "scripts/verify_files.py": "7b5f35359c21fdf682cef93a5b27b4ebbc5e49f4ef80cea39be7db1365ed1a73"
+  },
+  "format": "special-release-1",
+  "id": "apply-video-notice-standard",
+  "kind": "skill",
+  "plan_sha256": "2454294242734dd84e69c8ea512b1fdb400f436c584bb6d5ff627beab3b93688",
+  "protocol": 3,
+  "scope": "release",
+  "standard": {
+    "id": "video-notice",
+    "manifest_sha256": "9050c9d350cc392958fe5474933fcd4aafdfee9678dbd2bb81ab24dd957604b9",
+    "protocol": 3,
+    "version": "0.1.0"
+  },
+  "tree_sha256": "84ef146fcbe2edbff9b23edfc1ea375a2cdff77042d5d37f6eda5c285e27e24d",
+  "version": "0.1.0",
+  "zip_sha256": "db8711e1e0ef166f3d5122a621c38ec8d835ec1d5c97e238952137fec99ddf53"
+}

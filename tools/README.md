@@ -43,6 +43,10 @@ python3 -B -m unittest discover -s tools -p 'test_*.py'
 2. 用 `git diff HEAD -- registry/README.md` 核对暂存和未暂存改动的合并结果，另用 `git diff --cached -- registry/README.md` 检查单独暂存的内容。遇到无法解释的差异，先保留现场，在隔离副本中预览。
 3. 确认预期差异只来自本次来源变化、目标未被另行改动后，运行 `python3 -B tools/check_registry.py --write`。检查差异并重复运行校验。索引已一致时无需重写。
 
+## 专项应用规范与配套 Skill
+
+[专项交付指南](../docs/special-release.md)介绍如何用 [special_release.py](special_release.py) 构建规范和固定版本的 Skill。[专项清单与按需获取](../docs/special/README.md)介绍如何用 [special_index.py](special_index.py) 登记、更新、回退和取用。日常检查运行 `python3 -B tools/special_index.py check --index docs/special/manifest.json --repo .`。正式入口可以为空，准备实际交付时增加 `--nonempty` 及 `--previous 上次核实的清单`。通用开发规范沿用下节流程。
+
 ## 准备规范发布
 
 ### 固定候选
