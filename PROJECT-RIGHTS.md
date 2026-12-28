@@ -49,7 +49,7 @@
 | docs/special/manifest.json | 6887a290d40da6b7c2c54bb89eceafde9c3fe4a8d323b6ddd8e70fdbd0b5eae5 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/special/releases/skill/apply-video-notice-standard/0.1.0/release.json | df9afb8b14f68fbc43fc8351ac07dbcf525670aa0adc6ef3d02fc50c840612c8 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/special/releases/standard/video-notice/0.1.0/release.json | 9050c9d350cc392958fe5474933fcd4aafdfee9678dbd2bb81ab24dd957604b9 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
-| docs/special/video-notice/README.md | 905274435b29a9f587a42f75b3e1458a4b5ab509e651f1879f5778a91bed3148 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| docs/special/video-notice/README.md | 3244d0bbdddb907a5391ec9c3e272ef4735b2ae19dcaed3a70ba8ba3d00a9e95 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/special/video-notice/plans/skill.json | 2454294242734dd84e69c8ea512b1fdb400f436c584bb6d5ff627beab3b93688 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/special/video-notice/plans/standard.json | cfb5499f3aa6a1afde9c9cbfa7d1aec91192f5004c788a2516abf6b29691609a | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/special/video-notice/reader.py | abd2ee40f13c3e20a9c39ed544014ee9da2e785abf711756b3f0d638fcbe6210 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
@@ -66,6 +66,8 @@
 | docs/validation/special-index.md | a0fff0c1c3ffcf441c4c12ae2abb0c1b1e80252fcb59bfab5a6c9fcc2a8c738e | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/validation/special-release.md | 68dfb12e4a0958f3a96e1544fc1727734249ccacc747998dc06ae64c18531418 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/validation/versioning.md | de0fc4a70facfb8e620af1b6047629cd63f6012b4f7fa408522467b5c3326477 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
+| docs/validation/video-notice-closure.md | af238398ea1971ea947bc7b756220064123f9866f420ac179757ffbbcb5eabcc | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| docs/validation/video-notice-defaults.md | 5fa109ee6f339a24053c4fb3df7419d7cf0df31012d033f73e7861bc9d8c8c7d | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/validation/video-notice-r7.md | 7f16c2e366ceddcb5d09a9a6db7705c04933afbd3687e0d9a7484be7fd616214 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/validation/video-notice-r8.md | 6d5227b08c6164bfe4fb80107ec95fbcb66c86b6c4e2697538587ec9808f3f5c | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/validation/video-notice.md | 8374a527f544bbe21e6eeeb489b1b35d60d0c23b55e9e1b569fdfc5e5996bdc4 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
@@ -215,7 +217,7 @@
 | tools/test_special_index.py | 9f3acc889e1f57e7f01699906ac248b542096fcb2d0d1d4f57b05c4037778f84 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/test_special_release.py | 768c8ab92bed813085abbce031e1dbd2958a44afad321fc6d41231a4e0d9e3f1 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/test_special_source.py | 8cfd47a77ba6547db496b0d0ba68ecde8f182c57b6326fa8383a44c13158a87c | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
-| tools/test_video_notice.py | 414fabe0edaf06c4723e99010b9286442d40acb95c8f2b14059643fde9c768db | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| tools/test_video_notice.py | 2d702ab28400b3239d3d28d8cff023076e025893d91a8c8d75b2770334808195 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 
 范围按列出的内容快照确定。文件名和管理记录不是额外的下游许可条件。
 排除项只表示未由本声明授权，不证明其不在交付物中或无需履行其他条件。

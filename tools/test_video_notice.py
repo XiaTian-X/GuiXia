@@ -433,6 +433,75 @@ class VideoNotice(unittest.TestCase):
         self.assertIn("mix", changed["handoff"]["open"])
         self.assertNotIn("record", changed)
 
+    def test_version_change_restores_only_the_matching_view_and_keeps_scope(self):
+        for tool in (READER, SKILL / FORWARD):
+            def board(entry, version, history):
+                work = dict(project="demo", episode="02", entry=entry, version=version,
+                            evidence="draft" if version == "v1" else "revised")
+                return self.call("--stage", "board", "--level", "core", "--facts", '{"series":true}',
+                                 "--work", json.dumps(work), "--context", "-", stdin=history, tool=tool)
+
+            pending = {"wide": "listen", "tall": "subtitle"}
+            records = [board(entry, "v1", {"open": [issue]})["record"]
+                       for entry, issue in pending.items()]
+            for entry, issue in pending.items():
+                with self.subTest(tool=tool.name, entry=entry):
+                    # 只有前版记录而未说明版次时，不能按同名入口猜测继承关系。
+                    fresh = board(entry, "v2", {"records": records})
+                    self.assertEqual(fresh["handoff"]["recovery"], "none")
+                    changed = board(entry, "v2", dict(records=records, previous_version="v1"))
+                    self.assertEqual(changed["handoff"]["recovery"], "prior")
+                    self.assertTrue(changed["recheck"]["version_changed"])
+                    resumed = board(entry, "v2", {"records": [changed["record"]]})
+                    self.assertEqual(resumed["handoff"]["recovery"], "current")
+                    for result in (changed, resumed):
+                        self.assertEqual(result["record"]["open"], [issue])
+                        self.assertEqual(result["recheck"]["level"], 4)
+
+    def test_same_standard_does_not_transfer_episode_issues_or_grants(self):
+        for tool in (READER, SKILL / FORWARD):
+            with self.subTest(tool=tool.name):
+                first = self.context({"open": ["listen"]}, tool=tool)["record"]
+                second = self.context({"records": [first]}, session="next", tool=tool,
+                                      work=dict(WORK, episode="02"))
+                self.assertEqual(second["record"]["source"], first["source"])
+                self.assertEqual(second["handoff"]["recovery"], "none")
+                self.assertEqual(second["record"]["open"], [])
+                history = {"records": [second["record"], first]}
+                back = self.context(history, session="back", tool=tool)
+                self.assertEqual(back["handoff"]["recovery"], "current")
+                self.assertEqual(back["record"]["open"], ["listen"])
+                # 接入方自行核实操作权限。即使内容摘要有效，记录也不能夹带授权。
+                for key in ("allow_save", "auto_close_delivery"):
+                    self.context({**history, key: True}, tool=tool, reject=True)
+                    forged = changed_copy(first, **{key: True})
+                    self.context({"records": [forged]}, tool=tool, reject=True)
+
+    def test_recovered_material_and_reduced_scope_do_not_close_issues(self):
+        missing = dict(id="take", need="required", present=False)
+        found = dict(missing, present=True, object="take", version="v1", ref="proof",
+                     checks=dict(file=True, link=True, content=True, evidence=True))
+        # 作品台账分别判断原件找回与实际试听。读取器只恢复核查线索。
+        for tool in (READER, SKILL / FORWARD):
+            with self.subTest(tool=tool.name):
+                first = self.context(dict(materials=[missing], open=["listen"]),
+                                     "--impact", '{"recut":"major"}', tool=tool)
+                expected = {"material/take", "listen"}
+                self.assertEqual(set(first["record"]["open"]), expected)
+                history = dict(records=[first["record"]], materials=[found])
+                narrow = ("--impact", '{"resolved":"scope-checked"}')
+                self.context(history, *narrow, session="next", tool=tool, reject=True)
+                current = self.context(history, session="next", tool=tool)
+                self.assertEqual(current["handoff"]["materials"]["take"]["state"], "ready")
+                self.assertFalse(current["reused"])
+                self.assertEqual(current["recheck"]["level"], 4)
+                same = dict(receipts=[current["receipt"]], materials=[found])
+                reduced = self.context(same, *narrow, session="next", tool=tool)
+                self.assertLess(reduced["recheck"]["level"], 4)
+                for result in (current, reduced):
+                    self.assertEqual(set(result["handoff"]["open"]), expected)
+                    self.assertEqual(set(result["record"]["open"]), expected)
+
     def test_independent_work_with_episode_cannot_issue_or_resume(self):
         episode = self.context({"open": ["sound"]}, "--impact", '{"recut":"major"}')
         same = {"receipts": [episode["receipt"]]}
