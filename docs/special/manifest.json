@@ -1,5 +1,32 @@
 {
   "format": "special-manifest-1",
   "scope": "release",
-  "standards": {}
+  "standards": {
+    "video-notice": {
+      "current": "0.1.0",
+      "name": "通用内容提示标识显示规范",
+      "releases": {
+        "0.1.0": {
+          "manifest_sha256": "9050c9d350cc392958fe5474933fcd4aafdfee9678dbd2bb81ab24dd957604b9",
+          "released_at": "2026-12-28",
+          "source_commit": "41e0b034c66816241d8df79305bc080adb7d7ad0",
+          "status": "active"
+        }
+      },
+      "skills": {
+        "apply-video-notice-standard": {
+          "current": "0.1.0",
+          "releases": {
+            "0.1.0": {
+              "manifest_sha256": "df9afb8b14f68fbc43fc8351ac07dbcf525670aa0adc6ef3d02fc50c840612c8",
+              "released_at": "2026-12-28",
+              "source_commit": "41e0b034c66816241d8df79305bc080adb7d7ad0",
+              "standard_version": "0.1.0",
+              "status": "active"
+            }
+          }
+        }
+      }
+    }
+  }
 }

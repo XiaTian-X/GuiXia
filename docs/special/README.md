@@ -4,7 +4,11 @@
 
 同一份清单登记多份规范，每份可关联零个或多个独立编号的 Skill。使用方只需在现有项目入口写明需要的规范、可选 Skill、触发条件和采用版本。这里不登记项目地址、作品资料或脚本执行权限。通用开发规范沿用其[原入口](../../latest/manifest.json)。
 
-**当前状态**　首次正式交付前，`standards` 为空。本地候选包不表示已发布。下列 GitHub 用法只在相应内容已正式交付后可用。
+## 视频提示规范与 Skill 首次发布
+
+2026-12-28（北京时间）发布[《通用内容提示标识显示规范》0.1.0](https://github.com/XiaTian-X/GuiXia/releases/tag/special/video-notice/v0.1.0) 和[配套 Skill 0.1.0](https://github.com/XiaTian-X/GuiXia/releases/tag/skills/apply-video-notice-standard/v0.1.0)。两者分别编号，均为开发期版本。每个发布页提供对应的 ZIP 和包外清单 `release.json`。请分别保存到不同目录，按下方摘要[验件](../special-release.md#接收引用与回退)。
+
+只看规则或自行设计图标时可直接[阅读规范](video-notice/standard.md)。需要由 AI 按创作阶段核查时可用[完整 Skill](../../skills/apply-video-notice-standard/SKILL.md)，它已包含所需规范文件。
 
 ## 取用
 
@@ -21,7 +25,11 @@
 | 按工作步骤复核 | `fetch --part skill --skill 标识` | 完整 Skill，内含固定版规范三件，不再请求独立规范正文和脚本 |
 
 ```sh
-# 独立创作只需查规范。交付后，从核准记录取得各自的包外清单摘要。
+# 0.1.0 的两个包外清单摘要，分别对应规范和 Skill。
+STD_PIN=9050c9d350cc392958fe5474933fcd4aafdfee9678dbd2bb81ab24dd957604b9
+SKILL_PIN=df9afb8b14f68fbc43fc8351ac07dbcf525670aa0adc6ef3d02fc50c840612c8
+
+# 独立创作只取规范的正文、结构化规则和读取器。
 python3 -B tools/special_index.py fetch --github --standard video-notice --standard-version 0.1.0 --standard-sha256 "$STD_PIN" --part reader --to "$WORK/design"
 
 # 制作时若要使用配套 Skill，同时固定规范与 Skill 的确切版本。

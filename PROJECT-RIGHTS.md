@@ -32,7 +32,7 @@
 | .gitignore | 2cb3c1756cd52f19d39828ccb792825dcccbaf08a1ade62d513c6ff9ef04ce82 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | AGENTS.md | efb883fdc4ac5b852cb442a49570a2af144bf99259795c017d9f6ac2a9ce5f97 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | README.md | 9a992981f5ead4f17f84b696f96c431cfe4b13bf6caa63ac05010cc0907934a7 | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
-| docs/README.md | 63767d8bbc54c269edaea04f44ecff51ad7e256547698ffe53d4b4aa1a8dfb1c | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| docs/README.md | afecb673022d6740ffd9d768582148b30f00b8785035c920510f8feecc7e2ffa | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/adoption.md | daf6cec4a404a58420bfa476ff5a2e2b57f6be48c5652930737d6c40dbe2cae7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/agent-collaboration.md | 1f287af7c2b0c72ee61a95153164183956735aa0f2cc07c8734cd07c5b137a55 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/development-workflow.md | 166b0907515a967b97047a7e1e5ad214f8ee2d93e2f63d54bc0b5ef2d06ff675 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -44,9 +44,9 @@
 | docs/project-standard.md | 8b76847beda6f544e685e4e0526b7f493e43db32b466369d8a90dbd1b72f73ef | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/project-versioning.md | fc245c458d36dc10d29e5dd8cef30381bb5c4a8c62c79fb9197fa0fff0b0eab4 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/skill-maintenance.md | 375c9efeb62e63f298051ea945ac75644610d3f003186ea83c7ce01441ff8736 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/special-release.md | e497cf38f647334790cf31ed2bcb9cfc41c1c549d2d04b27d75ba44ae1d4e756 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
-| docs/special/README.md | f7a3486ce16c526c971daaa5285c578076c3695fc0cde97a7ea82a74f9731b7e | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
-| docs/special/manifest.json | 058a49c0cfc21d1f4c52e228b64ed33add302aab513e2c9de7504e8bee10c307 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| docs/special-release.md | d3b3d1a604ab89f1353cb6e932aff8b4d556f12745537680ed9ea502f25e8122 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| docs/special/README.md | 6a589f5848aca97f16af12a73b42c1051d364fd9acb1020f6a4b92bde792196f | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| docs/special/manifest.json | 6887a290d40da6b7c2c54bb89eceafde9c3fe4a8d323b6ddd8e70fdbd0b5eae5 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/special/releases/skill/apply-video-notice-standard/0.1.0/release.json | df9afb8b14f68fbc43fc8351ac07dbcf525670aa0adc6ef3d02fc50c840612c8 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/special/releases/standard/video-notice/0.1.0/release.json | 9050c9d350cc392958fe5474933fcd4aafdfee9678dbd2bb81ab24dd957604b9 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/special/video-notice/README.md | 905274435b29a9f587a42f75b3e1458a4b5ab509e651f1879f5778a91bed3148 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |

@@ -31,7 +31,7 @@
 
 在规夏根目录运行。路径使用无链接的物理目录，文件使用普通原件。示例中的 `WORK` 是已创建的私有空目录，`STD_PLAN`、`STD_SRC`、`SKILL_PLAN`、`SKILL_SRC` 由维护者指定。两步可分开执行。
 
-**下例用于内部预览。** 使用正式配方（例如视频提示规范和 Skill 的 `0.1.0` 候选）时，两个构建命令都要加 `--release`，验件也要使用相同选项。
+**下例用于内部预览。** 使用正式配方（例如视频提示规范和 Skill 的 `0.1.0` 版）时，两个构建命令都要加 `--release`，验件也要使用相同选项。
 
 ```sh
 python3 -B tools/special_release.py standard --plan "$STD_PLAN" --source "$STD_SRC" --out "$WORK/standard"
