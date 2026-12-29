@@ -1,6 +1,7 @@
 """本机项目登记的隔离命令行回归。所有用户和项目资料均在临时目录。"""
 
 from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -81,6 +82,35 @@ class LocalProjects(unittest.TestCase):
         self.cli("init")
         self.assertEqual(self.table.read_bytes(), before)
         self.assertEqual(stat.S_IMODE(self.table.stat().st_mode), 0o600)
+
+    def test_creator_queries_in_isolated_python_leave_private_files_untouched(self):
+        left, right = self.pair()
+        native = ("--native-id", "work-a")
+        self.cli("update", left, *native)
+        config = self.table.with_name("project-query.json")
+        config.write_text(json.dumps(dict(schema=1, tool=str(CLI), sha256=sha256(CLI.read_bytes()).hexdigest(),
+                                          systems=["muxia", "yinxia"])), encoding="utf-8")
+        config.chmod(0o600)
+
+        def snapshot():
+            return {p.name: (p.stat().st_ino, p.stat().st_mtime_ns, p.read_bytes())
+                    for p in self.table.parent.iterdir()}
+
+        def query(*args):
+            raw = subprocess.check_output([sys.executable, "-I", "-B", CLI, *args], cwd=self.home,
+                                          env=dict(HOME=str(self.home), TMPDIR=str(self.home), PATH=os.defpath),
+                                          timeout=5)
+            return json.loads(raw)
+
+        before = snapshot()
+        for root, system, key, identity, target, other in (
+                (self.work, "muxia", left, native, "yinxia", right),
+                (self.art, "yinxia", right, (), "muxia", left)):
+            seen = query("lookup", root, "--system", system, *identity)
+            self.assertEqual((seen["result"], seen["id"]), ("registered", key))
+            item, = query("related", seen["id"], "--expect", seen["expect"], "--system", target, *identity)
+            self.assertEqual((item["id"], item["status"], item["disabled"]), (other, "ok", False))
+        self.assertEqual(snapshot(), before)
 
     def test_same_names_and_bidirectional_lookup_with_one_relation(self):
         left, right = self.pair()

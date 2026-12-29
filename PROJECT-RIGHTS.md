@@ -32,7 +32,7 @@
 | .gitignore | 2cb3c1756cd52f19d39828ccb792825dcccbaf08a1ade62d513c6ff9ef04ce82 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | AGENTS.md | efb883fdc4ac5b852cb442a49570a2af144bf99259795c017d9f6ac2a9ce5f97 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | README.md | 9a992981f5ead4f17f84b696f96c431cfe4b13bf6caa63ac05010cc0907934a7 | 所选协议范围<br>公开说明：仅含原创介绍与指引。页首标识、Design DNA 和第三方材料沿用原许可及声明。 |
-| docs/README.md | eb3e9570354ca7f61104e1598b9254913ae94feb0c57176f7c7e9b8dab20335a | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| docs/README.md | 436139ddda1b3c2fc687a51dfd247eeab3884bea263a84ed55ccd8c2c4ece7d4 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/adoption.md | daf6cec4a404a58420bfa476ff5a2e2b57f6be48c5652930737d6c40dbe2cae7 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/agent-collaboration.md | 1f287af7c2b0c72ee61a95153164183956735aa0f2cc07c8734cd07c5b137a55 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/development-workflow.md | 166b0907515a967b97047a7e1e5ad214f8ee2d93e2f63d54bc0b5ef2d06ff675 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
@@ -61,7 +61,7 @@
 | docs/validation/agent-git-cases.md | 92498fd88fe14133f95932ba16a82871784292c2db62f1b23055ca326e37e119 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/cross-agent-trial.md | a78e38da0004edf240c15c45e5145c111616cb57e2cce5235ec468a08735707f | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/document-review-cases.md | 8ee5c19a744ce293f3e1852bed2051eed34da474c6351dc275577ac9de5816e1 | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
-| docs/validation/local-projects.md | e01a36b09ab2126a2c56ef1d7529c53d35d04a7c24d2246908c844698d1237f7 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| docs/validation/local-projects.md | 91463067148b4eed0d82cf5b3114769ad1937c5bab8349145f1bab56e613e7ff | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | docs/validation/self-adoption.md | 683294b3f0f1906ef77706eb0a969023480bdccb505b09a4827fa55a71182efe | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/skill-cases.md | 514f973b060c8b8ab010adfd1311881c808b1b8bb6de5031d95a063d900608ea | 所选协议范围<br>公开说明：仅含原创部分，外部标识、引文和固定原文除外。 |
 | docs/validation/special-index.md | a0fff0c1c3ffcf441c4c12ae2abb0c1b1e80252fcb59bfab5a6c9fcc2a8c738e | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
@@ -200,7 +200,7 @@
 | skills/manage-media-operations/references/publication-and-scheduling.md | 863f7298d56ae184a8e185c08ed0fc531b00f7b2297b2bdc0c483af8f08096c2 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/manage-media-operations/references/records-and-evidence.md | f67cffb714e61f124fc0d6402809b7bad33a98088a5cd959e5ea66b32f8bc771 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/manage-media-operations/references/writing-collaboration.md | b1edf7180d9af7f1fdb1f8ae20d3daedc737414095c7151756e92d5ae9a601df | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| tools/README.md | 40c5c9a7a9318c4dd11f2c64c95b0ce362fbd44832f9768b41ff0e69a78dcfa6 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| tools/README.md | 0528e2f657a53bbf030cfd699f0394e87feee8d32355c13e80c284b587aec2d3 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/check_briefs.py | 4ebd847e5b7025663d0c59c07081b44f82088e179e6c88e93e3ff0284ee069cb | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_delivery.py | f9914fe8423c62864a987e0b5025e3f1a8022e9926da238e4589f036c1e502c6 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_latest.py | 0a855384d64b24120652cf54e1c8bcc1cdbaf07f106a6e6a509c51e2746bd1a7 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
@@ -212,7 +212,7 @@
 | tools/special_index.py | b77961d1eaa048e07b767da248bac7bec1e8fd4a322404d733f9dc17fd6a4aca | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/special_release.py | 54006746feedf36778fd6916a0a5e7d49309f9ab51d18be586242ac6a1d95c5d | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/special_source.py | 0b38618f679d4fd27208e489d7ef103cbf17fe95bdfca238d482feed02303557 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
-| tools/test_local_projects.py | d129e3d9e71410961c823f42057ac3de67f99010f5e56d33f8e896294be72c91 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| tools/test_local_projects.py | ee29cddc61f0ca9ae02babdb86322b67898a1be17e653ab93a2dc5f7395500b3 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/test_maintenance.py | 4b5688644542c56492ccca03fbadf256a479ae786a37977c5461835fda7acf41 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/test_publish.py | c4f81ad4c987c2fce412a237bc1c72f0f0fdd630ccc23ce1dc089e40ae430956 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/test_registry.py | 0b43eb7ac15616023c7ce37f7b93b141f9fd81e202e46feb45773fe0ef856907 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
