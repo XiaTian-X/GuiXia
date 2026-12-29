@@ -5,6 +5,7 @@
 | 我想做什么 | 从哪里开始 |
 | --- | --- |
 | 让 Agent 为当前项目首次接入规夏 | [首次接入模板](templates/adoption-prompt.md) · [一条指令接入](../README.md#在其他项目中采用) · [验证接入](adoption.md#验证接入) |
+| 编写或精简 `AGENTS.md` | [哪些规则留在入口](project-standard.md#编写和维护-agentsmd) · [进入 Skill](skill-maintenance.md#从项目入口进入-skill) · [复验方法](adoption.md#调整入口后怎样复验) · [印夏与养夏案例](validation/adoption-cases.md#精简入口后的业务试读) |
 | 维护规夏规范、跨 Agent 审查文档 | [项目规范与跨 Agent 文档约定](project-standard.md) · [审查判定](project-standard.md#文档维护与审查判定) |
 | 了解改动、审查、验证和交付怎么做 | [开发流程](development-workflow.md) |
 | 安排并行工作、接手任务或整合结果 | [Agent 协作与交接](agent-collaboration.md) |
