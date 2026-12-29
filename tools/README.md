@@ -18,6 +18,99 @@ python3 tools/check_latest.py
 - 改动 Skill 或变更单时，按下节核对对应结果。链接和变更单工具默认检查工作区，含未忽略的新文件。加 `--staged` 时只读暂存区。
 - 发布工具默认检查工作区。初始的空清单表示尚无发布，命令会明确报告这一状态。正式发布校验加 `--release`，空清单会失败。运行 `python3 -B tools/test_publish.py` 可在无远端的临时仓库复测发布和回退。
 
+## 本机私有项目表
+
+[登记工具](local_projects.py)只维护当前用户的 `~/.xia/projects.json`。目录、原生 ID、项目名、备注和查询结果都留在本机，与[公开登记](../registry/README.md)分开。每个实际项目目录一行，同一系列的各集和同一设计的各稿留在所属项目。每对关联只保存一次，可双向查询。
+
+运行 `python3 -B tools/local_projects.py [--lock-timeout 秒] 子命令`。使用支持目录锁和原子替换的本地 POSIX 文件系统。锁最多等 2 秒，可在子命令前调整，0 表示只尝试一次。调用方另给整个子进程设置超时，覆盖文件系统等待。Windows 暂不支持本表，不影响其他检查的测试发现。
+
+### 从创作入口调用
+
+- **确定来源**　由业务方先核实当前实际目录。幕夏按作品根和项目级 `project_id` 登记，不为分集另建行。印夏以已选设计仓内含 `project.toml` 的具体项目目录为准，单项目仓也一样。没有长期项目的临时委托不建行。独立 Git 仓库不改变登记粒度。
+- **自动同步**　新建成功或已有项目明确写入后，在仍能确认本次目录时执行 `lookup 绝对目录 --system 本方系统`，有原生 ID 时同时提供。释放业务锁后，用相同的目录、系统和原生 ID 调用 `sync`，带上这次的 `--expect`。停用或冲突时停止，不能换核对值直接重试。纯查询、预览、备份恢复和批量操作不补登。
+- **自动反查**　只读查询不建表、不改址。用上述 `lookup` 确认来源为 `registered`，核对与本次任务已确认的登记 ID 一致。将该 ID 和同次 `expect` 传给 `related`，若已绑定还须传本方原生 ID。这里的 `--system` 筛选目标系统。旧地址可能已归另一项目，按路径反查只用于人工即时查阅。迁址后须先同步，再核同一 ID。多个候选不自动挑选，查询失败不能当作无关联。
+- **建立与使用关系**　独立核准双方身份和长期关联意图后才调用 `link`。同名、同一系列、一次试排均不自动关联。使用前再核实来源和目标。印夏应核对设计仓仍在其登记中及项目目录仍匹配，不能用默认仓替代。幕夏须另核分集、实际依据和权限。登记结果不授予操作权限。
+
+| 操作 | 命令参数 |
+| --- | --- |
+| 建空表，已有内容保留 | `init` |
+| 只读定位或查阅清单 | `lookup 绝对目录 [--system 本方系统] [--native-id 原生ID]`、`list [--system 系统] [--name 项目名]` |
+| 新建或补登、改名、同目录迁址 | `sync 系统 项目名 绝对目录 [--native-id 原生ID] [--expect 核对值]` |
+| 显式登记，包括已核准的独立副本 | `add 系统 项目名 绝对目录 [--native-id 原生ID] [--note 说明]` |
+| 查关联项目 | `related 登记ID [--expect 核对值] [--system 目标系统] [--native-id 本方原生ID]`。不带 `--expect` 时也可用已登记的绝对目录 |
+| 建立或解除关联 | `link ID1 ID2`、`unlink ID1 ID2` |
+| 显式改名、备注、改址、补原生 ID 或核实旧目录 | `update 登记ID [--name 名称] [--note 说明] [--path 新绝对目录] [--native-id 原生ID] [--confirm-identity]` |
+| 停用、恢复 | `disable 登记ID`、`enable 登记ID [--native-id 原生ID]` |
+| 彻底注销，清除关联并保留原件 | `remove 登记ID` |
+
+### 判断结果
+
+`lookup` 和 `sync` 输出 JSON，`related` 成功时返回数组。先检查退出码和返回结构。工具缺席、异常或超时时保留原业务成果，提示登记未完成。超时后重新核实实际状态，不盲目重放写入。
+
+| 结果 | 下一步 |
+| --- | --- |
+| `registered`、`moved`、`not_registered` | 分别为原址命中、同一目录已迁址、当前目录无记录。迁址时返回原 ID 和登记地址。只有同步或显式更新才改表 |
+| `created`、`updated`、`unchanged` | 已登记、已同步或无需写入。同步保留原 ID、备注和关联 |
+| `disabled` | 跳过。停用会立即解除所有关联，保留行以阻止自动补回。显式恢复也不会恢复旧关联。停用期间迁址先显式更新路径。彻底注销后将来可再次登记 |
+| `conflict` | 退出码 2，按 `reason` 核对。目录不可用或原址换项目、系统不符、原生 ID 缺失或变化、另一副本均不得覆盖。不要自动改调 `add` |
+| `error` 或没有有效结果 | 暂停依赖登记的操作。退出码 1 时可按 `reason` 区分 `unsupported-platform`、`lock-timeout`、`private-directory-required`。其他错误可能没有原因码，参数错误按命令行提示处理 |
+
+**两个 ID**　自动生成的 `id` 代表本机副本。`native_id` 由所属系统从当前项目读取，按原文比较。印夏没有稳定原生 ID 时省略。不要从旧表抄回原生 ID 当成当前实证。绑定后，`sync`、从本方 `related`、`update` 和 `enable` 均需传入匹配值。只给目录的 `lookup` 仅供查阅。要取得可用于同步或反查的核对值，须带本方 `--system` 及适用的 `--native-id`。旧行无需批量迁移。遇到 `native-id-unbound` 时，先核实原登记及关联归属，再用 `update` 一次补入，不能直接换绑。
+
+**地址与副本**　`list` 中 `status` 的 `ok`、`changed`、`unavailable`、`uncertain` 只描述目录身份，停用另看 `disabled`。暂时失联不注销。同一目录改址保留关系。大小写和 Unicode 拼写按实际文件系统核对，原地址仍指向同一目录时保留原拼写。跨盘复制、重新克隆需独立核对。不同目录即使原生 ID 相同也不能自动合并，确需另登用 `add` 分配独立 ID，不继承旧关联。原目录内换了内容仍须所属系统判断。
+
+**旧登记复核**　目录身份包括设备、目录编号和可用的创建时间。优先取纳秒字段，只有秒字段时按其实际精度换算。仅一侧有创建时间时报告 `identity-uncertain`。若旧行缺失、当前有值且设备及目录编号相同，先用 `list` 查原 ID，独立核实项目与关联归属，再显式调用 `update 登记ID --confirm-identity`。已绑定时带当前 `--native-id`，已迁址时带 `--path`。补录保留原 ID、备注、关系和停用状态。不得自动补录，不允许清空、改写已有创建时间或换绑另一目录。
+
+**延迟调用**　`expect` 比较本次所见的地址、物理身份、本方系统、原生 ID（包括是否提供）、登记行和双向关联 ID。只用于当前操作，不写入表中。手动即时同步可以省略，自动或延迟同步必须传入，包括首次补登。旧版核对值不沿用。遇到 `stale-lookup` 或具体身份冲突先重新核实任务。表锁不能阻止外部移动目录，核对值不能识别恢复到完全相同状态的历史变动。
+
+**目录权限**　首次创建 `~/.xia` 使用 `0700`，表文件使用 `0600`。已有目录过宽时停止，不代改权限。由本人先核实目录归属、链接及其他使用方，确认无需共享后再收紧权限并重新查询。不要删除目录或覆盖表，目录中可能另有创作设置。
+
+### 隔离试用
+
+以下命令在规夏根目录运行，使用全新临时 HOME 和虚构项目。旧表若有新字段，旧版工具无法读取，勿用旧版覆盖现有表。
+
+```sh
+python3 -B - <<'PY'
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json, os, subprocess, sys
+
+with TemporaryDirectory() as temp:
+    home = Path(temp).resolve()
+    work, design = home / "系列短片", home / "视觉设计"
+    work.mkdir()
+    design.mkdir()
+    def run(*args):
+        raw = subprocess.check_output([sys.executable, "-B", "tools/local_projects.py", *args],
+                                      env=dict(os.environ, HOME=str(home), TMPDIR=str(home)), timeout=5)
+        return json.loads(raw)
+
+    native = ("--native-id", "example-work")
+    def sync(system, folder, *identity):
+        seen = run("lookup", folder, "--system", system, *identity)
+        return run("sync", system, folder.name, folder, *identity, "--expect", seen["expect"])
+
+    a = sync("muxia", work, *native)
+    b = sync("yinxia", design)
+    run("link", a["id"], b["id"])
+    moved = design.rename(home / "新址")
+    assert run("lookup", moved)["result"] == "moved"
+    assert sync("yinxia", moved)["id"] == b["id"]
+    source = run("lookup", work, "--system", "muxia", *native)
+    assert source["result"] == "registered" and source["id"] == a["id"]
+    target, = run("related", a["id"], "--system", "yinxia", *native, "--expect", source["expect"])
+    assert target["id"] == b["id"] and target["path"] == str(moved)
+    run("disable", a["id"])
+    # 仅在隔离测试中故意尝试重登。实际调用方看到 disabled 就停止。
+    assert sync("muxia", work, *native)["result"] == "disabled"
+    run("enable", a["id"], *native)
+    assert run("related", b["id"]) == []
+    print("迁址、反查、停用与恢复通过")
+PY
+```
+
+目录和表仅本人可读写。多个会话用同一工具写入，避免同时手工编辑。用 `python3 -B tools/test_local_projects.py` 在临时用户目录[复验](../docs/validation/local-projects.md)。
+
 ## Skill 与变更单检查
 
 **Skill 入口**　`check_links.py` 核对各公开包的名称、非空描述与正文、默认提示引用、图标和文档中的脚本路径。包内 `references/` 下的 Markdown 应能从主入口沿仓内链接到达，允许经其他专题转入。行内代码中明确写出的 `references/文件名.md` 也核对文件存在。检查针对本仓写法，支持单行及块式描述，不代替完整 YAML 解析或客户端试跑。
