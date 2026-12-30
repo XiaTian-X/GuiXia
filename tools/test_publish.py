@@ -55,6 +55,7 @@ class PublishTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, int(reject), result.stdout + result.stderr)
         self.assertNotIn("Traceback", result.stderr)
+        return result.stderr
 
     def publish(self, version="1.0.0", *, day=None, paths=None, write=True, remove=False, reject=False):
         args = ["--source", self.source, "--version", version, "--released-at", day or self.day]
@@ -62,7 +63,7 @@ class PublishTests(unittest.TestCase):
             args.append("--write")
         if remove:
             args.append("--allow-remove")
-        self.tool("publish.py", *args, *(paths or [self.topic]), reject=reject)
+        return self.tool("publish.py", *args, *(paths or [self.topic]), reject=reject)
 
     def test_first_release_and_revert(self):
         self.tool("check_latest.py")
@@ -168,6 +169,27 @@ except ValueError as error:
         self.publish("2.0.0", remove=True)
         self.assertFalse((self.root / "latest" / self.guide).exists())
         self.tool("check_latest.py", "--release")
+
+    def test_duplicate_paths_are_rejected_even_when_digests_match(self):
+        self.publish(paths=[self.topic, self.guide])
+        self.commit("Publish both topics")
+        self.tool("check_latest.py", "--release")
+        self.publish("1.1.0", paths=[self.topic, self.guide], write=False)
+        original = self.manifest.read_bytes()
+        digest = json.loads(original)["files"][self.guide]
+        # Build the duplicate in raw JSON. A dict would discard the first entry.
+        for first in (digest, "0" * 64):
+            with self.subTest(first=first):
+                duplicate = json.dumps({self.guide: first})[1:-1].encode()
+                bad = original.replace(b'"files": {', b'"files": {' + duplicate + b',', 1)
+                self.assertEqual(bad.count(json.dumps(self.guide).encode()), 2)
+                self.assertEqual(json.loads(bad), json.loads(original))
+                self.manifest.write_bytes(bad)
+                error = f"重复字段：{self.guide}"
+                self.assertIn(error, self.tool("check_latest.py", "--release", reject=True))
+                self.assertIn(error, self.publish("1.1.0", paths=[self.topic, self.guide], reject=True))
+                self.assertEqual(self.manifest.read_bytes(), bad)
+                self.assertEqual(self.git("diff", "--name-only"), "latest/manifest.json")
 
     @unittest.skipUnless(shutil.which("bash") and shutil.which("python3"), "Bash example needs bash and python3")
     def test_upgrade_example_keeps_independent_topics(self):
