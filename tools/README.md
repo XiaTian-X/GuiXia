@@ -170,19 +170,42 @@ python3 -B -m unittest discover -s tools -p 'test_*.py'
 
 ### 生成正式副本
 
-确认候选通过本次验收，核对授权范围。下例在仓库根目录使用 Bash，演示首版九份材料。路径参数是完整集合，下一版仍需包含沿用的文件和全部依赖。
+确认候选通过验收并核对授权范围。升级时从已核验的上一版清单取得**全部原路径**，按候选源提交 A 重新计算摘要。即使本次只改一篇，也要保留其他独立选用的规范和全部依赖。以 `1.1.0` 为基线时有 11 项，包括协作和 Git 规范。
+
+下例演示路径不变的升级。在仓库根目录新开 Bash 会话，将示例候选号换成已核准的候选号。脚本先核对正式入口，再将拟交付集合与候选附注逐项比对。任何一步失败均停止。
 
 ```bash
-candidate=1.0.0-rc.1
+set -e
+candidate=1.2.0-rc.1
 source_commit=$(git rev-parse --verify "refs/tags/standards/v${candidate}^{commit}")
 release_day=$(TZ=Asia/Shanghai date +%F)
-files=(docs/{project-naming,project-versioning,personal-attribution,project-readme,adoption,project-standard,development-workflow,skill-maintenance}.md docs/templates/change-brief.md)
-args=(--source "$source_commit" --version "${candidate%-rc.*}" --released-at "$release_day")
+python3 -B tools/check_latest.py --release
 python3 -B tools/check_registry.py --source "$source_commit"
+paths=$(python3 -B - "$candidate" "$source_commit" <<'PY'
+import hashlib
+import sys
+sys.path.insert(0, "tools")
+from check_delivery import check_candidate
+from check_latest import MANIFEST, load_sources, parse_manifest
+from repository import read_file
+
+candidate, source = sys.argv[1:]
+paths = sorted(parse_manifest(read_file(MANIFEST))["files"])
+files = {p: hashlib.sha256(b).hexdigest() for p, b in load_sources(source, paths).items()}
+check_candidate(candidate, {"version": candidate.split("-rc.")[0], "source_commit": source, "files": files})
+print(*paths, sep="\n")
+PY
+)
+files=()
+while IFS= read -r path; do files+=("$path"); done <<< "$paths"
+printf '%s\n' "${files[@]}"
+args=(--source "$source_commit" --version "${candidate%-rc.*}" --released-at "$release_day")
 python3 -B tools/publish.py "${args[@]}" "${files[@]}"
 ```
 
-核对预览的版本、日期、来源和路径后，在同一会话按相同参数写入。撤下原有条目需另加 `--allow-remove`。工具会先检查旧副本，最后写清单。它不会创建提交、标签或更新许可表。
+首次发布没有旧清单时，改用普通清单检查和明确审定的全量路径。确需增删时，按审定差异调整上例中的 Python 路径列表，再核对候选。遇到意外撤下先查漏项，不要追加 `--allow-remove`。只有已明确批准的撤下才在写入时使用该参数。
+
+核对预览的版本、日期、来源和全部路径后，在同一会话按相同参数写入。候选、基线或日期有变时重新预览。工具会先检查旧副本，最后写清单。它不会创建提交、标签或更新许可表。
 
 ```bash
 python3 -B tools/publish.py "${args[@]}" --write "${files[@]}"

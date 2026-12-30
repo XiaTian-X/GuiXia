@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -167,6 +168,65 @@ except ValueError as error:
         self.publish("2.0.0", remove=True)
         self.assertFalse((self.root / "latest" / self.guide).exists())
         self.tool("check_latest.py", "--release")
+
+    @unittest.skipUnless(shutil.which("bash") and shutil.which("python3"), "Bash example needs bash and python3")
+    def test_upgrade_example_keeps_independent_topics(self):
+        # Run the documented preview and write in the same shell, with no remote.
+        tools = Path(__file__).parent
+        section = (tools / "README.md").read_text(encoding="utf-8").split(
+            "### 生成正式副本\n", 1
+        )[1].split("\n### ", 1)[0]
+        preview, write = re.findall(r"^```bash\n(.*?)^```$", section, re.M | re.S)
+        shutil.copyfile(tools / "check_registry.py", self.root / "tools/check_registry.py")
+        (self.root / "registry").mkdir()
+        (self.root / "registry/projects.toml").write_text(
+            '[projects.demo]\ndisplay_name = "Demo"\nname_source = "confirmed"\n'
+            'repository = "https://example.org/test/demo"\n', encoding="utf-8",
+        )
+        self.tool("check_registry.py", "--write")
+        # None of these is reachable from topic.md. Include a path requiring quoting.
+        independent = ["docs/agent-collaboration.md", "docs/git-workflow.md"]
+        others = [*independent, "docs/extra topic.md"]
+        for path in others:
+            (self.root / path).write_bytes(b"# Independent\n")
+        self.source = self.commit("Add independent topics")
+        self.publish("1.1.0", paths=[self.topic, *others])
+        self.commit("Previous release")
+        previous = json.loads(self.manifest.read_bytes())["files"]
+        (self.root / self.topic).write_bytes(b"# Revised topic\n")
+        self.source = self.commit("Revise only one topic")
+        expected = {**previous, self.topic: hashlib.sha256(b"# Revised topic\n").hexdigest()}
+
+        def example(number, *, omit=None, apply=False):
+            candidate = f"1.2.0-rc.{number}"
+            lines = [f"{digest}  {path}" for path, digest in sorted(expected.items()) if path != omit]
+            self.git("tag", "-a", "standards/v" + candidate, self.source, "-m", "\n".join(lines))
+            script = re.sub(r"^candidate=.*$", "candidate=" + candidate, preview, flags=re.M)
+            if apply:
+                script += "\n" + write
+            env = {k: v for k, v in self.env.items() if k not in {"BASH_ENV", "ENV"}}
+            return subprocess.run(
+                ["bash", "--noprofile", "--norc", "-c", script], cwd=self.root, env=env,
+                text=True, capture_output=True,
+            )
+
+        for number, missing in enumerate(independent, 1):
+            with self.subTest(missing=missing):
+                incomplete = example(number, omit=missing)
+                self.assertNotEqual(incomplete.returncode, 0)
+                self.assertIn("候选标签中的规范路径或摘要", incomplete.stderr)
+                self.assertFalse(self.git("status", "--porcelain"))
+        dry = example(3)
+        self.assertEqual(dry.returncode, 0, dry.stdout + dry.stderr)
+        self.assertFalse(self.git("status", "--porcelain"))
+        result = example(4, apply=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        actual = json.loads(self.manifest.read_bytes())
+        self.assertEqual(actual["files"], expected)
+        self.assertEqual(actual["source_commit"], self.source)
+        self.assertEqual(actual["version"], "1.2.0")
+        self.assertEqual(set(self.git("diff", "--name-only").splitlines()),
+                         {"latest/" + self.topic, "latest/manifest.json"})
 
     def test_minor_upgrade_keeps_first_release_readable(self):
         self.publish()
