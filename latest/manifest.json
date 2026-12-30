@@ -1,18 +1,18 @@
 {
-  "version": "1.1.0",
-  "released_at": "2026-12-14",
-  "source_commit": "21b198fad11c33c7bc295fb974dc169287d8680c",
+  "version": "1.2.0",
+  "released_at": "2026-12-30",
+  "source_commit": "447f3552bbd5d2aa59bc5bd167b229162ee25c49",
   "files": {
-    "docs/adoption.md": "173d0e894f8b3611d65528597710ed20237e8bb3a849fbfbae976b9ba5bca899",
+    "docs/adoption.md": "d4eb7bc2f78977a9dccce5571ae7db8605d410f9c5bbcbe3135d1cf6b4bda026",
     "docs/agent-collaboration.md": "1f287af7c2b0c72ee61a95153164183956735aa0f2cc07c8734cd07c5b137a55",
-    "docs/development-workflow.md": "166b0907515a967b97047a7e1e5ad214f8ee2d93e2f63d54bc0b5ef2d06ff675",
+    "docs/development-workflow.md": "a7772d48e62b3b370ff1fe8a8851f3628f237573cd7388ca74ce104b091018b1",
     "docs/git-workflow.md": "659277a6cb3904b2950e83dbb378b57be17bf3931562c02e4d89e89e1c0ebe00",
     "docs/personal-attribution.md": "f5f728f4959df34ca540c14340cee9a0970b9094cccb2fcdf4ed9bf1fb2419e6",
-    "docs/project-naming.md": "46f4a9fc6b31605fdf5fcba5c5928e3cfd7263be745d50c2fde15ab5dc7324fa",
-    "docs/project-readme.md": "e3b609d93e1ed850eb27711d27075e7bee3f8674f77c91a01a4bfd7e569b8de7",
-    "docs/project-standard.md": "8b76847beda6f544e685e4e0526b7f493e43db32b466369d8a90dbd1b72f73ef",
+    "docs/project-naming.md": "1d7cfc7b49e3efd98a5c6b9285b0d9a68b6ac04b514fa7b171f1ac238d12f9dd",
+    "docs/project-readme.md": "ec05443ce736db9d20e06bdf7a46933b92c9e9602543186ad07ab9de45bb9e2e",
+    "docs/project-standard.md": "91e945aa5943e53936c6020700424c2a0be8f1e61d6677d139c80d083f1284ef",
     "docs/project-versioning.md": "fc245c458d36dc10d29e5dd8cef30381bb5c4a8c62c79fb9197fa0fff0b0eab4",
-    "docs/skill-maintenance.md": "375c9efeb62e63f298051ea945ac75644610d3f003186ea83c7ce01441ff8736",
+    "docs/skill-maintenance.md": "50cf546a63eed51fc13092edfb96733dd44ca531219e66f3907b3d8e12a590f4",
     "docs/templates/change-brief.md": "624cad2dcce43065ffcd823c7a4f4454286692beda02bb5237693363d5984faa"
   }
 }
