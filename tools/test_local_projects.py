@@ -1,7 +1,9 @@
 """本机项目登记的隔离命令行回归。所有用户和项目资料均在临时目录。"""
 
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stderr, redirect_stdout
 from hashlib import sha256
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -533,6 +535,275 @@ class LocalProjects(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 local_projects.run(args)
         self.assertFalse(self.table.exists())
+
+
+@unittest.skipUnless(local_projects.SUPPORTED, "登记表读写需要 POSIX 目录锁和原子替换")
+class VolumeBinding(unittest.TestCase):
+    """使用真实目录与锁，仅替换卷依据、设备号和平台缺失的创建时间。"""
+
+    def setUp(self):
+        home = Path(self.enterContext(TemporaryDirectory())).resolve()
+        self.enterContext(patch.dict(os.environ, HOME=str(home)))
+        self.table = home / ".xia/projects.json"
+        self.work, self.art = home / "短片", home / "动效"
+        self.work.mkdir()
+        self.art.mkdir()
+        self.shift, self.birth = {}, {}
+        directory = local_projects.directory
+
+        def observe(path):
+            device, inode, birth = directory(path)
+            path = Path(path)
+            created = self.birth.get(path, birth if birth is not None else 100)
+            return [device + self.shift.get(path, 0), inode, created]
+
+        self.enterContext(patch.object(local_projects, "directory", observe))
+        self.probe = self.enterContext(patch.object(local_projects, "volume_digest"))
+        self.probe.side_effect = lambda path, identity, salt: sha256(salt.encode()).hexdigest()
+        self.native = ("--native-id", "work-a")
+        self.left = self.cli("add", "muxia", "试用", self.work, *self.native)["id"]
+        self.right = self.cli("add", "yinxia", "试用", self.art, "--note", "保留")["id"]
+        self.cli("link", self.left, self.right)
+
+    def cli(self, *args, reject=False):
+        before = self.table.read_bytes() if reject else None
+        out, err = StringIO(), StringIO()
+        with patch.object(sys, "argv", [str(CLI), *map(str, args)]), redirect_stdout(out), redirect_stderr(err):
+            try:
+                code = local_projects.main() or 0
+            except SystemExit as exit:
+                code = exit.code
+        if reject:
+            self.assertIn(code, (1, 2), args)
+            self.assertNotIn("usage:", err.getvalue(), args)
+            self.assertEqual(self.table.read_bytes(), before)
+        else:
+            self.assertEqual(code, 0, (args, out.getvalue(), err.getvalue()))
+        return json.loads(out.getvalue()) if out.getvalue() else None
+
+    def pin_pair(self):
+        self.cli("update", self.left, "--pin-volume", *self.native)
+        self.cli("update", self.right, "--pin-volume")
+
+    def test_explicit_pin_requires_intact_active_registration(self):
+        self.probe.assert_not_called()
+        self.assertNotIn(b'"volume"', self.table.read_bytes())
+        pin = ("update", self.left, "--pin-volume")
+        for extra in ((), ("--native-id", "wrong"), (*self.native, "--name", "另名"),
+                      (*self.native, "--path", self.work), (*self.native, "--confirm-identity")):
+            self.cli(*pin, *extra, reject=True)
+        self.cli("update", self.right, "--pin-volume", *self.native, reject=True)
+        self.cli(*pin, *self.native)
+        self.cli(*pin, *self.native, reject=True)
+        self.shift[self.art] = 1
+        self.cli("lookup", self.art, reject=True)
+        self.cli("update", self.right, "--pin-volume", reject=True)
+        self.shift.clear()
+        self.cli("disable", self.right)
+        self.cli("update", self.right, "--pin-volume", reject=True)
+
+    def test_device_change_is_read_only_in_both_directions_until_explicit_refresh(self):
+        self.pin_pair()
+        saved = json.loads(self.table.read_bytes())
+        self.assertNotEqual(saved[0]["volume"]["salt"], saved[1]["volume"]["salt"])
+        for row in saved:
+            row["identity"][0] += 1
+        self.table.write_text(json.dumps(saved))
+        before = self.table.read_bytes(), self.table.stat().st_ino
+        for path, system, source, native, peer, target in (
+                (self.work, "muxia", self.left, self.native, "yinxia", self.right),
+                (self.art, "yinxia", self.right, (), "muxia", self.left)):
+            seen = self.cli("lookup", path, "--system", system, *native)
+            self.assertEqual((seen["result"], seen["id"]), ("registered", source))
+            token = ("--expect", seen["expect"])
+            item, = self.cli("related", source, "--system", peer, *native, *token)
+            self.assertEqual((item["id"], item["status"]), (target, "ok"))
+            self.assertNotIn("volume", item)
+            self.assertEqual(self.cli("sync", system, "试用", path, *native, *token)["result"], "unchanged")
+        self.cli("lookup", self.work, "--native-id", "wrong", reject=True)
+        self.cli("related", self.left, reject=True)
+        self.assertEqual((self.table.read_bytes(), self.table.stat().st_ino), before)
+        self.cli("update", self.left, "--path", self.work, *self.native)
+        saved[0]["identity"][0] -= 1
+        self.assertEqual(json.loads(self.table.read_bytes()), saved)
+
+    def test_expect_tracks_each_live_endpoint_even_without_a_registry_write(self):
+        self.pin_pair()
+        before = self.table.read_bytes()
+        query = ("lookup", self.art, "--system", "yinxia")
+        for path in (self.work, self.art):
+            token = self.cli(*query)["expect"]
+            self.shift[path] = 1
+            result = self.cli("related", self.right, "--expect", token, reject=True)
+            self.assertEqual(result, dict(result="conflict", reason="stale-lookup"))
+            fresh = self.cli(*query)["expect"]
+            self.assertNotEqual(token, fresh)
+            self.assertEqual(self.cli("related", self.right, "--expect", fresh)[0]["id"], self.left)
+        self.assertEqual(self.table.read_bytes(), before)
+
+    def test_missing_or_different_volume_fails_even_with_identical_device_numbers(self):
+        self.pin_pair()
+        token = self.cli("lookup", self.art, "--system", "yinxia")["expect"]
+        probe = self.probe.side_effect
+        for unavailable in (OSError(), ValueError(), lambda *args: "f" * 64):
+            self.probe.side_effect = unavailable
+            self.cli("lookup", self.art, reject=True)
+            self.cli("related", self.right, "--expect", token, reject=True)
+            self.cli("sync", "yinxia", "试用", self.art, reject=True)
+            self.cli("update", self.right, "--path", self.art, reject=True)
+        moved = self.art.rename(self.art.with_name("迁址"))
+        self.cli("lookup", moved, reject=True)
+        self.cli("sync", "yinxia", "试用", moved, reject=True)
+        self.probe.side_effect = probe
+        self.assertEqual(self.cli("lookup", moved)["result"], "moved")
+
+    def test_missing_birth_cannot_be_pinned_or_recovered(self):
+        original = self.table.read_bytes()
+        rows = json.loads(original)
+        birth = rows[1]["identity"][2]
+        rows[1]["identity"][2] = self.birth[self.art] = None
+        self.table.write_text(json.dumps(rows))
+        self.cli("update", self.right, "--pin-volume", reject=True)
+        self.table.write_bytes(original)
+        self.birth.clear()
+        self.pin_pair()
+        self.shift[self.art] = 1
+        for changed in (None, 0, birth + 1):
+            self.birth[self.art] = changed
+            self.cli("lookup", self.art, reject=True)
+            self.cli("sync", "yinxia", "试用", self.art, reject=True)
+
+    def test_drift_after_disable_never_revives_or_registers_another_row(self):
+        self.pin_pair()
+        self.cli("disable", self.right)
+        before = self.table.read_bytes()
+        self.shift[self.art] = 1
+        for action in ("lookup", "sync"):
+            args = SimpleNamespace(action=action, path=self.art, name="试用", system="yinxia")
+            try:
+                result = local_projects.run(args)
+            except local_projects.Conflict:
+                continue
+            self.assertEqual((result["result"], result["id"]), ("disabled", self.right))
+        self.cli("add", "yinxia", "试用", self.art, reject=True)
+        self.cli("enable", self.right, reject=True)
+        self.cli("update", self.right, "--path", self.art, "--note", "不应覆盖", reject=True)
+        self.assertEqual(self.cli("related", self.left, *self.native), [])
+        self.assertEqual(self.table.read_bytes(), before)
+        fixed = self.cli("update", self.right, "--path", self.art)
+        self.assertTrue(fixed["disabled"])
+        self.assertEqual(fixed["related"], [])
+        expected = json.loads(before)
+        expected[1]["identity"][0] += 1
+        self.assertEqual(json.loads(self.table.read_bytes()), expected)
+        self.cli("enable", self.right)
+        self.assertEqual(self.cli("lookup", self.art)["id"], self.right)
+        self.assertEqual(self.cli("related", self.right), [])
+
+    def test_move_and_changed_time_precision_never_bypass_disable(self):
+        self.pin_pair()
+        self.cli("disable", self.right)
+        moved = self.art.rename(self.art.with_name("迁址"))
+        self.birth[moved] = json.loads(self.table.read_bytes())[1]["identity"][2] + 1
+        for shift in (0, 1):
+            self.shift[moved] = shift
+            self.cli("lookup", moved, reject=True)
+            self.cli("sync", "yinxia", "异名", moved, reject=True)
+            self.cli("add", "yinxia", "试用", moved, reject=True)
+
+    def test_legacy_move_and_device_change_require_unambiguous_identity(self):
+        self.cli("disable", self.right)
+        moved = self.art.rename(self.art.with_name("迁址"))
+        self.shift[moved] = 1
+        saved = json.loads(self.table.read_bytes())
+        birth = saved[1]["identity"][2]
+        for old, new in ((None, None), (None, birth), (birth, None), (birth, birth)):
+            saved[1]["identity"][2] = old
+            self.birth[moved] = new
+            self.table.write_text(json.dumps(saved))
+            self.cli("lookup", moved, reject=True)
+            self.cli("sync", "yinxia", "异名", moved, reject=True)
+            self.cli("update", self.right, "--path", moved, "--confirm-identity", reject=True)
+        # 不同设备、创建时间明确不同的旧表候选可另登，绝不继承关系。
+        self.birth[moved] = birth + 1_000_000_000
+        other = self.cli("add", "yinxia", "独立副本", moved)
+        self.assertNotEqual(other["id"], self.right)
+        self.assertEqual(other["related"], [])
+
+    def test_recheck_during_save_rejects_observation_change(self):
+        self.pin_pair()
+        self.shift[self.art] = 1
+        sync = os.fsync
+
+        def change(fd):
+            sync(fd)
+            self.shift[self.art] = 2
+
+        with patch.object(os, "fsync", side_effect=change):
+            self.cli("update", self.right, "--path", self.art, reject=True)
+        self.assertEqual(list(self.table.parent.iterdir()), [self.table])
+
+    def test_legacy_float_precision_change_does_not_bypass_disable(self):
+        self.cli("disable", self.right)
+        moved = self.art.rename(self.art.with_name("不同地址"))
+        exact = 1_800_000_000_000_000_021
+        rounded = round((exact / 1_000_000_000) * 1_000_000_000)
+        self.assertEqual(exact - rounded, 21)
+        saved = json.loads(self.table.read_bytes())
+        for old, new in ((exact, rounded), (rounded, exact)):
+            saved[1]["identity"][2] = old
+            self.table.write_text(json.dumps(saved))
+            self.birth[moved] = new
+            for shift in (0, 1):
+                self.shift[moved] = shift
+                self.cli("lookup", moved, "--system", "yinxia", reject=True)
+                self.cli("sync", "yinxia", "新名", moved, reject=True)
+                self.cli("add", "yinxia", "独立副本", moved, reject=True)
+
+    def test_other_volume_can_reuse_inode_with_distinct_creation_time(self):
+        directory = local_projects.directory
+        origin = directory(self.work)
+        other = [origin[0] + 1, origin[1], origin[2] + 1_000_000_000]
+        saved = json.loads(self.table.read_bytes())
+        saved[1]["identity"] = other.copy()
+        self.table.write_text(json.dumps(saved))
+        with patch.object(local_projects, "directory", lambda p: other if Path(p) == self.art else directory(p)):
+            self.cli("update", self.left, "--pin-volume", *self.native)
+            self.assertEqual(self.cli("lookup", self.art)["id"], self.right)
+            self.assertEqual(self.cli("related", self.right)[0]["id"], self.left)
+            other[2] = origin[2] + 1
+            self.cli("lookup", self.art, reject=True)
+            other[2] = saved[1]["identity"][2]
+            self.work.rename(self.work.with_name("原件移走"))
+            self.cli("lookup", self.art, reject=True)
+
+    def test_no_registering_or_relinking_after_move_with_device_change_or_replacement(self):
+        self.pin_pair()
+        token = self.cli("lookup", self.work, "--system", "muxia", *self.native)["expect"]
+        moved = self.art.rename(self.art.with_name("新址"))
+        self.art.mkdir()
+        for path in (moved, self.art):
+            self.shift[path] = 1
+            self.cli("lookup", path, reject=True)
+            for command in ("add", "sync"):
+                self.cli(command, "yinxia", "试用", path, reject=True)
+            self.cli("update", self.right, "--path", path, reject=True)
+        self.cli("related", self.left, *self.native, "--expect", token, reject=True)
+
+    def test_ambiguous_current_identity_and_malformed_evidence_are_not_repaired(self):
+        self.cli("update", self.right, "--pin-volume")
+        left, right = json.loads(self.table.read_bytes())
+        volume = right["volume"]
+        for bad in (None, {}, volume | {"extra": True}, volume | {"kind": "unknown"},
+                    volume | {"salt": ""}, volume | {"digest": "f" * 63}):
+            self.table.write_text(json.dumps([left, right | {"volume": bad}]))
+            self.cli("init", reject=True)
+        # 旧行保存的严格身份和增强行恢复后的身份指向同一目录。
+        left["identity"] = right["identity"].copy()
+        right["identity"][0] += 1
+        self.table.write_text(json.dumps([left, right]))
+        self.cli("lookup", self.art, reject=True)
+        self.cli("sync", "yinxia", "试用", self.art, reject=True)
 
 
 if __name__ == "__main__":

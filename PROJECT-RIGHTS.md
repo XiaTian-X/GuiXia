@@ -13,7 +13,7 @@
 - 交付范围：规夏 GuīXià 仓库及视频提示专项的规范、Skill 与配套工具，按表列出的文件及内容版本交付。专项包按自身声明标明范围。
 - 接收者：通过 GitHub 获取本仓库材料的公众
 
-采用日期：2026-12-30
+采用日期：2027-01-01
 
 - 版本策略：明示跟随后续版本
 - 基准版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
@@ -201,19 +201,19 @@
 | skills/manage-media-operations/references/publication-and-scheduling.md | 863f7298d56ae184a8e185c08ed0fc531b00f7b2297b2bdc0c483af8f08096c2 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/manage-media-operations/references/records-and-evidence.md | f67cffb714e61f124fc0d6402809b7bad33a98088a5cd959e5ea66b32f8bc771 | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
 | skills/manage-media-operations/references/writing-collaboration.md | b1edf7180d9af7f1fdb1f8ae20d3daedc737414095c7151756e92d5ae9a601df | 所选协议范围<br>公开说明：仅含原创部分，引用资料及第三方内容除外。 |
-| tools/README.md | 44bac4566f00cde6eb63d012aec49bdc786c08f561e03c0ad8a91c72d55a3be4 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| tools/README.md | d6ab20cc325771caf93840aebda6f4d1cdc6be4a21b0e37d4b4b9510bab86880 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/check_briefs.py | 4ebd847e5b7025663d0c59c07081b44f82088e179e6c88e93e3ff0284ee069cb | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_delivery.py | f9914fe8423c62864a987e0b5025e3f1a8022e9926da238e4589f036c1e502c6 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_latest.py | 0a855384d64b24120652cf54e1c8bcc1cdbaf07f106a6e6a509c51e2746bd1a7 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_links.py | beca4635e5eafc1373a4686f9b94c8b205831611319133430603c2e2b2373bc0 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/check_registry.py | 4ef23cf1ec1ebfcae8e3b9de8501a8776b180818e10181281bcea6f2e37f0830 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
-| tools/local_projects.py | bdf13b7b0809919de41dab67ec6b4301e86c58ee7c13857bd3e301acfb141ea0 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| tools/local_projects.py | f1c9baca5d5b93b784e7a62c4bf3daf60208ff0c0e355dd99dba98ef3dc1bafe | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/publish.py | 3b84a37140e334043b2aa937acf141274ef453a0ef0b318d2ab4bbd68f1891df | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/repository.py | 4b26d04c4e3b542b8fb5aeb2eee00bc81dc1e9c7501126c16bd7dd7b6845de12 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/special_index.py | b77961d1eaa048e07b767da248bac7bec1e8fd4a322404d733f9dc17fd6a4aca | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/special_release.py | 54006746feedf36778fd6916a0a5e7d49309f9ab51d18be586242ac6a1d95c5d | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/special_source.py | 0b38618f679d4fd27208e489d7ef103cbf17fe95bdfca238d482feed02303557 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
-| tools/test_local_projects.py | ee29cddc61f0ca9ae02babdb86322b67898a1be17e653ab93a2dc5f7395500b3 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
+| tools/test_local_projects.py | 244c0e400a61c4a9eadece73122252ee25fa1d32cb08d9762912648219c0bf8b | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。第三方材料、引文和外部标识沿用各自依据。 |
 | tools/test_maintenance.py | 4b5688644542c56492ccca03fbadf256a479ae786a37977c5461835fda7acf41 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/test_publish.py | b4cada985b35a5fb0be58e8c282b09344cbc9144f60a549e3b646f59ca2f9704 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
 | tools/test_registry.py | 0b43eb7ac15616023c7ce37f7b93b141f9fd81e202e46feb45773fe0ef856907 | 所选协议范围<br>公开说明：仅含许可人有权许可的原创部分。 |
